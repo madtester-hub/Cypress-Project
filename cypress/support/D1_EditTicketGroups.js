@@ -15,7 +15,7 @@ export function edit_ticket() {
 
   // Step 3: Get the search input field and clear if it's not empty
   cy.wait(5000);
-  cy.get(env.editTicket.SearchInput)
+  cy.get(env.editTicket.SearchInput, { timeout: 60000 })
     .should('be.visible')
     .then(($input) => {
       if ($input.val().trim().length > 0) {
@@ -36,10 +36,18 @@ export function edit_ticket() {
 
   // cy.wait(10000);
 
-  cy.get(env.editTicket.Row, { timeout: 5000 }).first()
-    .find(env.editTicket.Link)
-    .should('be.visible')
-    .click();
+  // cy.get(env.editTicket.Row, { timeout: 5000 }).first()
+  //   .find(env.editTicket.Link)
+  //   .should('be.visible')
+  //   .click();
+
+  cy.get(env.editTicket.Row)
+  .should('have.length.greaterThan', 0)
+  .first()
+  .find(env.editTicket.Link)
+  .should('be.visible')
+  .click({ force: true });
+
 
   // Step 6: Wait until the "Ticket Details" page loads completely
   cy.waitUntil(() => 

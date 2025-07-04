@@ -1,5 +1,7 @@
 //  Cypress & Environment
 import env from '../../cypress.env.json';
+import 'cypress-wait-until';
+
 
 export function add_ticket() {
   cy.wait(5000);

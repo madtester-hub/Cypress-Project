@@ -31,14 +31,14 @@ export function add_team() {
   cy.log(`✅ Entered Email: ${randomEmail}`);
 
   // Step 6: Fill combobox and press Enter
-  cy.get(env.Teams.TeamMemberCombobox).click().type('Ramon PC', { timeout: 20000 })
+  cy.get(env.Teams.TeamMemberCombobox).click().type('Ramon-Tan', { timeout: 20000 })
     .type('{enter}', { timeout: 20000 });
   cy.get('.ng-option-label').click();
-  cy.log('✅ Selected from combobox: Ramon PC');
+  cy.log('✅ Selected from combobox: Ramon-Tan');
 
   // Step 7: Select from dropdown
-  cy.get(env.Teams.TeamLeadDropdown).select('Ramon PC');
-  cy.log('✅ Selected dropdown option by visible text: Ramon PC');
+  cy.get(env.Teams.TeamLeadDropdown).select('Ramon-Tan');
+  cy.log('✅ Selected dropdown option by visible text: Ramon-Tan');
 
   // Step 8: Click Save button
   cy.get(env.Teams.SaveButton).contains('Save').click();

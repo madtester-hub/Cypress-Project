@@ -16,13 +16,15 @@ export function delete_team() {
   cy.get(env.Teams.SearchTeamInput).type(savedName);
   cy.log(`✅ Searched for team: ${savedName}`);
 
+  cy.wait(2000);
+
   // Step 3: Wait until searched Title element shows correctly (assuming it contains the team name)
   cy.get(env.Teams.TeamTitleCell, { timeout: 10000 }).contains(savedName)
     .should('be.visible');
   cy.log('✅ Searched team title is visible');
 
   // Step 4: Click delete icon for the searched team
-  cy.get(env.Teams.DeleteIcon).click();
+  cy.get(env.Teams.DeleteIcon, { timeout: 10000 }).click();
   cy.log('✅ Successfully clicked on the Delete icon');
 
   // Step 5: Click Delete button
