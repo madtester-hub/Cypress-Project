@@ -7,30 +7,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+    - name: Checkout code
+      uses: actions/checkout@v3
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '22'
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '22'
 
-      - name: Install dependencies
-        run: npm ci
+    - name: Install dependencies
+      run: npm ci
 
-      - name: Verify Cypress installation
-        run: npx cypress verify
+    - name: Verify Cypress installation
+      run: npx cypress verify
 
-      - name: Run Cypress tests
-        run: npx cypress run --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
+    - name: Run Cypress tests
+      run: npx cypress run --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
 
-      - name: Debug: List report folder contents
-        run: |
-          echo "Listing contents of cypress/reports:"
-          ls -R cypress/reports || echo "❌ Report folder not found"
+    - name: Debug: List report folder contents
+      run: |
+        echo "Listing contents of cypress/reports:"
+        ls -R cypress/reports || echo "❌ Report folder not found"
 
-      - name: Upload Mochawesome report
-        uses: actions/upload-artifact@v4
-        with:
-          name: mochawesome-report
-          path: cypress/reports/mochawesome-report/
+    - name: Upload Mochawesome report
+      uses: actions/upload-artifact@v4
+      with:
+        name: mochawesome-report
+        path: cypress/reports/mochawesome-report/
