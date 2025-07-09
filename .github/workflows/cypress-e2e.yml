@@ -24,7 +24,7 @@ jobs:
       - name: Run Cypress tests
         run: npx cypress run --reporter mochawesome --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
 
-      - name: Debug: List report folder contents
+      - name: "Debug: List report folder contents"
         run: |
           echo "Listing contents of cypress/reports:"
           ls -R cypress/reports || echo "❌ Report folder not found"
