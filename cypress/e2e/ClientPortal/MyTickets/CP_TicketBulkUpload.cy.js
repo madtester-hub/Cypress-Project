@@ -1,10 +1,10 @@
 //  Cypress & Environment
 import 'cypress-wait-until';
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { cp_login } from '../../../support/CP_LoginGroups';
-import { cp_ticketbulkupload } from '../../../support/CP_TicketBulkUploadGroups';
+import { cp_login } from '../../../support/ClientPortal/Login/CP_LoginGroups';
+import { cp_ticketbulkupload } from '../../../support/ClientPortal/MyTickets/CP_TicketBulkUploadGroups';
 
 //  Test block
 describe('Client Portal - Add location', () => {

@@ -2,7 +2,7 @@
 const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { d1_bulkuploadlocaton } from "../../../support/D1_BulkUploadLocation";
+import { d1_bulkuploadlocaton } from "../../../support/Dispatch1/Clients/D1_BulkUploadLocation";
 import { login } from "../../../support/Login/D1_LoginGroups";
 
 //  Test Block

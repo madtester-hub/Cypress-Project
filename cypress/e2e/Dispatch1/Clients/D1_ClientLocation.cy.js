@@ -2,9 +2,9 @@
 const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { d1_addlocation } from '../../../support/D1_AddLocationGroups';
-import { d1_deletelocation } from '../../../support/D1_DeleteLocationGroups';
-import { d1_editlocation } from '../../../support/D1_EditLocationGroups';
+import { d1_addlocation } from '../../../support/Dispatch1/Clients/D1_AddLocationGroups';
+import { d1_deletelocation } from '../../../support/Dispatch1/Clients/D1_DeleteLocationGroups';
+import { d1_editlocation } from '../../../support/Dispatch1/Clients/D1_EditLocationGroups';
 import { login } from "../../../support/Login/D1_LoginGroups";
 
 //  Test block

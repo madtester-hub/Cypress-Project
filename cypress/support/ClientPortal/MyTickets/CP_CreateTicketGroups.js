@@ -1,6 +1,6 @@
 //  Cypress & Environment
-import env from '../../cypress.env.json';
-import { cp_ticketdocument } from "./CP_TicketDocumentGroups";
+// import { cp_ticketdocument } from "./CP_TicketDocumentGroups";
+const env = Cypress.env(); 
 
 export function cp_addticket() {
   // Step 1: Click My Tickets

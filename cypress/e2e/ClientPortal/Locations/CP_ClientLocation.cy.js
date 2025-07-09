@@ -1,11 +1,11 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
 import 'cypress-wait-until';
+const env = Cypress.env(); 
 
 //  Feature Support Functions
 import { cp_addclientlocation } from '../../../support/ClientPortal/Locations/CP_AddClientLocationGroups';
 import { cp_editdeletelocation } from '../../../support/ClientPortal/Locations/CP_EditDeleteLocationGroups';
-import { cp_login } from '../../../support/ClientPortal/CP_LoginGroups';
+import { cp_login } from '../../../support/ClientPortal/Login/CP_LoginGroups';
 
 //  Test block
 describe('Client Portal - Add location', () => {

@@ -1,11 +1,11 @@
 //  Cypress & Environment
-import { login } from "../../../support/D1_LoginGroups";
 const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { d1_addclient } from "../../../support/D1_AddClientGroups";
-import { d1_deleteclient } from "../../../support/D1_DeleteClientGroups";
-import { d1_editclient } from "../../../support/D1_EditClientGroups";
+import { login } from "../../../support/Login/D1_LoginGroups";
+import { d1_addclient } from "../../../support/Dispatch1/Clients/D1_AddClientGroups";
+import { d1_deleteclient } from "../../../support/Dispatch1/Clients/D1_DeleteClientGroups";
+import { d1_editclient } from "../../../support/Dispatch1/Clients/D1_EditClientGroups";
 
 // Test Block
 describe('Add, Edit, Delete Client', () => {
