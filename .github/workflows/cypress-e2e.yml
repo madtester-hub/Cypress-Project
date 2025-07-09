@@ -22,7 +22,7 @@ jobs:
         run: npx cypress verify
 
       - name: Run Cypress tests
-        run: npx cypress run --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
+        run: npx cypress run --reporter mochawesome --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
 
       - name: Debug: List report folder contents
         run: |
