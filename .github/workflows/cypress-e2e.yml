@@ -21,5 +21,11 @@ jobs:
       - name: Verify Cypress installation
         run: npx cypress verify
 
-      - name: Run Cypress tests with mochawesome reporter
-        run: npx cypress run --reporter mochawesome --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
+      - name: Run Cypress tests
+        run: npx cypress run --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"
+
+      - name: Upload mochawesome report
+        uses: actions/upload-artifact@v3
+        with:
+          name: mochawesome-report
+          path: cypress/reports/mochawesome-report/
