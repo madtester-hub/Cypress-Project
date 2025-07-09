@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function addticketbcsync() {
   // Optional wait to allow the UI to settle (replace with better wait if possible)

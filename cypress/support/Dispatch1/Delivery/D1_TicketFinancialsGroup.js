@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function ticket_financials() {
   const expectedPrice = '$60.00';

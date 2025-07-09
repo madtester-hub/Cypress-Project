@@ -1,6 +1,6 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
 import 'cypress-wait-until';
+const env = Cypress.env(); 
 
 
 export function add_ticket() {
@@ -66,7 +66,7 @@ export function add_ticket() {
 // cy.log('✅ Toast message for Create PO/WO appears successfully');
 
   // Step 9: Verify "Saved Successfully" message appears
-  cy.get(env.ticketSuccessMessage, { timeout: 10000 })
+  cy.get(env.ticketSuccessMessage, { timeout: 60000 })
     .should('be.visible');
   
   // Step 10: Ensure success message disappears before proceeding

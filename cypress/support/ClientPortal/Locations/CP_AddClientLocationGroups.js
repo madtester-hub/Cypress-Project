@@ -1,6 +1,6 @@
 
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function cp_addclientlocation() {
   // Step 1: Click Locations tab

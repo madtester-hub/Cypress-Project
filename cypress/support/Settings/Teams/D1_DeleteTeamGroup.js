@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function delete_team() {
   cy.wait(5000);

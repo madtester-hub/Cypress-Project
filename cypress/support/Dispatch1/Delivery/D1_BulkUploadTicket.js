@@ -1,8 +1,8 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
 import { navigate_contract } from '../support/D1_ContractGroups';
 import dayjs from 'dayjs';
 import 'cypress-file-upload';
+const env = Cypress.env(); 
 
 export function bulkupload_ticket() {
   cy.wait(5000); // Optional wait

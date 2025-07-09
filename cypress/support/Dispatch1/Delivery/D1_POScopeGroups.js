@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function po_scope() {
   // Step 1: Click on PO Scope tab

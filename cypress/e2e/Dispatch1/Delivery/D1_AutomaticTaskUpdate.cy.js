@@ -1,15 +1,15 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
 import 'cypress-wait-until';
+const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { add_activity } from '../../support/D1_AddActivityGroups';
-import { add_schedule } from '../../support/D1_AddScheduleGroups';
-import { add_site } from '../../support/D1_AddSiteGroups';
-import { add_ticket } from '../../support/D1_AddTicketGroups';
-import { edit_ticket } from '../../support/D1_EditTicketGroups';
-import { login } from '../../support/D1_LoginGroups';
-import { navigate_contract } from '../../support/D1_ContractGroups';
+import { add_activity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
+import { add_schedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
+import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
+import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { login } from '../../support/Login/D1_LoginGroups';
+import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
 
 //  Test block
 describe('Automatic task update', () => {
@@ -17,11 +17,11 @@ describe('Automatic task update', () => {
     cy.viewport(1920, 1080);
 
     // Step 1: Perform login
-    login(env.email, env.password);
+    login(Cypress.env('email'), Cypress.env('password'));
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(env.taskDashboardHeader, { timeout: 60000 })
+    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 

@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function d1_deleteclient() {
     // Step 1: Wait for the page to load

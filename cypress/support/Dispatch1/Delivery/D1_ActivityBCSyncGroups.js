@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function activitybcsync() {
   // Wait to allow backend sync to complete (consider replacing with a smarter wait later)

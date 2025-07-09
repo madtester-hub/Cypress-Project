@@ -1,21 +1,21 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
 import 'cypress-wait-until';
+const env = Cypress.env(); 
 
-//  Feature Support Functions
-import { login } from '../../../support/D1_LoginGroups';
-import { navigate_contract } from '../../../support/D1_ContractGroups';
-import { add_ticket } from '../support/D1_AddTicketGroups';
-import { edit_ticket } from '../support/D1_EditTicketGroups';
-import { add_site } from '../support/D1_AddSiteGroups';
-import { add_activity } from '../support/D1_AddActivityGroups';
-import { add_schedule } from '../support/D1_AddScheduleGroups';
-import { po_scope } from '../support/D1_POScopeGroups';
-import { po_activities } from '../support/D1_POActivitiesGroups';
-import { po_assigntech } from '../support/D1_POAssignTech.Groups';
-import { po_deliverables } from '../support/D1_PODeliverablesGroups';
-import { ticket_financials } from '../support/D1_TicketFinancialsGroup';
-import { edit_po } from '../support/D1_EditPOGroup';
+// Feature Support Functions
+import { login } from '../../../support/Login/D1_LoginGroups';
+import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
+import { add_activity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
+import { add_schedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
+import { po_scope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
+import { po_activities } from '../../../support/Dispatch1/Delivery/D1_POActivitiesGroups';
+import { po_assigntech } from '../../../support/Dispatch1/Delivery/D1_POAssignTechGroups';
+import { po_deliverables } from '../../../support/Dispatch1/Delivery/D1_PODeliverablesGroups';
+import { ticket_financials } from '../../../support/Dispatch1/Delivery/D1_TicketFinancialsGroup';
+import { edit_po } from '../../../support/Dispatch1/Delivery/D1_EditPOGroup';
 
 
 //  Test block
@@ -24,11 +24,11 @@ describe('Verify ticket Financials', () => {
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(env.email, env.password);
+    login(Cypress.env('email'), Cypress.env('password'));
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(env.taskDashboardHeader, { timeout: 60000 })
+    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
@@ -36,25 +36,25 @@ describe('Verify ticket Financials', () => {
     navigate_contract();
     cy.log('✅ Navigated to contract');
 
-    // // Step 3: Add a new ticket
-    // add_ticket();
-    // cy.log('✅ Ticket added');
+    // Step 3: Add a new ticket
+    add_ticket();
+    cy.log('✅ Ticket added');
 
     // Step 4: Edit the ticket
     edit_ticket();
     cy.log('✅ Ticket edited');
 
-    // // Step 5: Add site
-    // add_site();
-    // cy.log('✅ Site added');
+    // Step 5: Add site
+    add_site();
+    cy.log('✅ Site added');
 
-    // // Step 6: Add activity
-    // add_activity();
-    // cy.log('✅ Activity added');
+    // Step 6: Add activity
+    add_activity();
+    cy.log('✅ Activity added');
 
-    // // Step 7: Add schedule
-    // add_schedule();
-    // cy.log('✅ Schedule added');
+    // Step 7: Add schedule
+    add_schedule();
+    cy.log('✅ Schedule added');
 
     // Step 8: Click on Buy tab
     edit_po();

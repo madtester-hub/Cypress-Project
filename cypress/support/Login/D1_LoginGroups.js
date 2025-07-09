@@ -1,4 +1,7 @@
-export function login(email, password) {
+export function login() {
+  const email = Cypress.env('email');
+  const password = Cypress.env('password');
+
   cy.visit('https://core.dispatch1.com/');
   cy.clearCookies();
   cy.clearLocalStorage();

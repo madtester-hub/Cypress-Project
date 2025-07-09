@@ -1,6 +1,6 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
 import 'cypress-file-upload'; // Import the file upload plugin
+const env = Cypress.env(); 
 
 export function contract_upload() {
   // Step 1: Visit the contract document upload page URL

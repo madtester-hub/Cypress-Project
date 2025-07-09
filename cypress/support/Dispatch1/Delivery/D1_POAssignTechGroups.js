@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function po_assigntech() {
   // Step 1: Click on PO Assignment tab
@@ -23,12 +23,28 @@ export function po_assigntech() {
   cy.contains(env.assignTechHeader, 'Assign Technician', { timeout: 10000 })
     .should('be.visible');
 
+    // Step 5: Wait for the loading spinner to disappear
+ cy.get('body').then(($body) => {
+  if ($body.find('mat-spinner[role="progressbar"]').length > 0) {
+    // Spinner exists - wait for it to disappear
+    cy.get('mat-spinner[role="progressbar"]', { timeout: 30000 })
+      .should('not.exist');
+  } else {
+    // Spinner is not present - proceed immediately
+    cy.log('✅ Spinner not present, continuing...');
+  }
+});
+
   // cy.get('#tech-select > .loading-wrapper').should('not.exist'); // Wait until the loading spinner disappears
   //Switch to Manual Tech Search
-  // cy.get('button[id="mat-mdc-slide-toggle-1-button"] span.mdc-switch__track').click({ force: true });
-cy.get('#mat-mdc-slide-toggle-1-button')
+ 
+// cy.get('#mat-mdc-slide-toggle-1-button')
+
+
+  cy.get('button#mat-mdc-slide-toggle-3-button span.mdc-switch__ripple')
   .should('be.visible')
   .click({ force: true });
+
 
   // Step 4: Search for a technician by name
 cy.get('input[placeholder="Search..."]', { timeout: 10000 })

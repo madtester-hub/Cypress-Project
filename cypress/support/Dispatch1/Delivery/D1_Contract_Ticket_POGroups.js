@@ -1,10 +1,11 @@
 // ===============================
 // 📁 IMPORTS
 // ===============================
-import { add_ticket } from '../support/D1_AddTicketGroups';
-import { edit_ticket } from '../support/D1_EditTicketGroups';
-import { navigate_contract } from '../support/D1_ContractGroups';
-import env from '../../../../cypress.env.json';
+import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+
+const env = Cypress.env(); 
 
 // ===============================
 // 🔐 AUTHENTICATION COMMAND

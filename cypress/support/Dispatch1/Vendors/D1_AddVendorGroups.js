@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function d1_addvendor() {
   cy.wait(5000);
@@ -32,7 +32,8 @@ cy.wait(5000);
 
   // Step 5: Fill out the form fields
   const randomEmail = `cypresstest${Math.floor(Math.random() * 10000)}@gmail.com`;
-  cy.get(env.vendorNameInput).eq(1).type('Cypress Test Vendor');
+  // cy.get(env.vendorNameInput).eq(1).type('Cypress Test Vendor');
+  cy.get(env.vendorNameInput).type('Cypress Test Vendor');
   cy.get(env.vendorTypeDropdown).should('be.visible').select('Direct');
   cy.get(env.vendorEmailField).clear().type(randomEmail);
   cy.get(env.clientAddressField).clear().type('12 Baker Dr');

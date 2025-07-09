@@ -1,6 +1,6 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
 import { login } from "../../../support/D1_LoginGroups";
+const env = Cypress.env(); 
 
 //  Feature Support Functions
 import { d1_addclient } from "../../../support/D1_AddClientGroups";
@@ -11,13 +11,13 @@ import { d1_editclient } from "../../../support/D1_EditClientGroups";
 describe('Add, Edit, Delete Client', () => {
   it('should add, update and delete a Client', () => {
     cy.viewport(1920, 1080);
-
+    
     // Step 1: Perform login
-    login(env.email, env.password);
+    login(Cypress.env('email'), Cypress.env('password'));
     cy.log('✅ Successfully logged in');
-  
+
     // Wait until Task Dashboard loads
-    cy.get(env.taskDashboardHeader, { timeout: 60000 })
+    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 

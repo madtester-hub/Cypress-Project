@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function d1_addtechnician() {
   // Step 1: Visit technician profile
@@ -24,7 +24,7 @@ export function d1_addtechnician() {
   // Step 4: Fill in technician details
   cy.get('input[formcontrolname="name"]').type(techName);
   cy.get('input[formcontrolname="email"]').clear().type(randomEmail);
-  cy.get('input[formcontrolname="phone"]').clear().type('18006626227');
+  cy.get('[data-layer="Content"]').clear().type('18006626227');
   // cy.get('.ng-spinner-loader', { timeout: 20000 }).should('not.be.visible');
   cy.get('ng-select[placeholder="Vendor"] input[role="combobox"]', { timeout: 10000 })
     .click({ force: true })

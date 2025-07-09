@@ -1,21 +1,21 @@
 // Cypress & Environment
-import env from '../../../../cypress.env.json';
 import 'cypress-wait-until';
+const env = Cypress.env();
 
 // Feature Support Functions
-import { login } from '../../../support/D1_LoginGroups';
-import { navigate_contract } from '../../../support/D1_ContractGroups';
-import { add_ticket } from '../../../support/Delivery/D1_AddTicketGroups';
-import { edit_ticket } from '../../../support/Delivery/D1_EditTicketGroups';
-import { add_site } from '../../../support/Delivery/D1_AddSiteGroups';
-import { add_activity } from '../../../support/Delivery/D1_AddActivityGroups';
-import { add_schedule } from '../../../support/Delivery/D1_AddScheduleGroups';
-import { po_scope } from '../../../support/Delivery/D1_POScopeGroups';
-import { po_activities } from '../../../support/Delivery/D1_POActivitiesGroups';
-import { po_assigntech } from '../../../support/Delivery/D1_POAssignTech.Groups';
-import { po_deliverables } from '../../../support/Delivery/D1_PODeliverablesGroups';
-import { po_reviewtech } from '../../../support/Delivery/D1_ReviewTechGroups';
-import { edit_po } from '../../../support/Delivery/D1_EditPOGroup';
+import { login } from "../../../support/Login/D1_LoginGroups";
+import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
+import { add_activity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
+import { add_schedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
+import { po_scope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
+import { po_activities } from '../../../support/Dispatch1/Delivery/D1_POActivitiesGroups';
+import { po_assigntech } from '../../../support/Dispatch1/Delivery/D1_POAssignTechGroups';
+import { po_deliverables } from '../../../support/Dispatch1/Delivery/D1_PODeliverablesGroups';
+import { po_reviewtech } from '../../../support/Dispatch1/Delivery/D1_ReviewTechGroups';
+import { edit_po } from '../../../support/Dispatch1/Delivery/D1_EditPOGroup';
 
 // Test block
 describe('Add ticket, update details, PO details, assign and review technician', () => {
@@ -24,11 +24,11 @@ describe('Add ticket, update details, PO details, assign and review technician',
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(env.email, env.password);
+    login(Cypress.env('email'), Cypress.env('password'));
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(env.taskDashboardHeader, { timeout: 60000 })
+    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 

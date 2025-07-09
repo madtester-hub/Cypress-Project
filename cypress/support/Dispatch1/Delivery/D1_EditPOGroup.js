@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function edit_po() {
   // Step 1: Click on the Buy tab

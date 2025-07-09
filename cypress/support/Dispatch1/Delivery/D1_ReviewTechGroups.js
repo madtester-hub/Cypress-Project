@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function po_reviewtech() {
   // Step 1: Click the Reviews tab

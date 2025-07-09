@@ -1,10 +1,12 @@
 // ===============================
 // 📁 IMPORTS
 // ===============================
-import '../../../support/Dispatch1/Delivery/D1_Contract_Ticket_POGroups';
 import { login } from '../../../support/Login/D1_LoginGroups';
-import env from '../../../../cypress.env.json';
-import 'cypress-wait-until';
+import { navigateToDispatchSOWContract } from '../../../support/Dispatch1/Delivery/D1_Contract_Ticket_POGroups';
+import { addTicket } from '../../../support/Dispatch1/Delivery/D1_Contract_Ticket_POGroups';
+import { editTicket } from '../../../support/Dispatch1/Delivery/D1_Contract_Ticket_POGroups';
+import 'cypress-wait-until';  
+const env = Cypress.env(); 
 
 // ===============================
 // 🧪 TEST SUITE
@@ -18,9 +20,16 @@ describe('Contract_Ticket_PO Flow', () => {
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(env.email, env.password);
+    login(Cypress.env('email'), Cypress.env('password'));
     cy.log('✅ Successfully logged in');
-  });
+
+
+      // Wait until Task Dashboard loads
+    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+      .should("be.visible")
+      .and("contain", "Task Dashboard");
+
+        });
 
   // ===============================
   // 🔄 MAIN TEST FLOW

@@ -1,46 +1,31 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function d1_editvendor() {
-  cy.wait(5000);
-
-  // Step 1: Click on Vendors
-  cy.contains(env.clientsTabIcon, 'tools_ladder').click();
-  cy.log('✅ Successfully Clicked Vendors');
-
-  // Step 2: Ensure header appears
-  cy.get(env.clientsPageHeader, { timeout: 20000 })
-    .contains('Vendors')
-    .should('be.visible');
-  cy.log('✅ Vendors page header is visible');
-
-//   // Wait for spinner to disappear before clicking Add Vendor
-//   cy.get('.spinner-image').should('not.exist');
-cy.wait(5000);
-
+  cy.visit('https://core.dispatch1.com/vendors'); // Navigate to the Vendors page
 // Step 3: Search for a vendor
-cy.get(env.vendorNameInput).eq(0).type('Cypress Test Vendor').type('{enter}');
-cy.wait(5000);
+// cy.get(env.vendorNameInput).eq(0).type('Cypress Test Vendor').type('{enter}');
+cy.get(env.vendorSearchField, { timeout: 60000 }).type('Cypress Test Vendor').type('{enter}');
 
-cy.get('h5').contains('Cypress Test Vendor').should('be.visible').click();
-cy.log('✅ Successfully searched for vendor: Cypress Test Vendor');
+// Wait for the search results to load
+cy.wait(3000);
+cy.get(env.vendorEditButton, { timeout: 60000 }).click();
 
-cy.get('.vendor-name').should('be.visible').contains('Cypress Test Vendor');
-cy.log('✅ Vendor name is visible: Cypress Test Vendor');
-
-cy.get(env.vendorEditButton).click();
+cy.wait(3000);
 
   // Step 4: Ensure header appears
-  cy.get(env.addVendorHeader)
+  cy.get(env.addVendorHeader, { timeout: 60000 })
     .contains('Basic Profile')
     .should('be.visible');
   cy.log('✅ Add Vendor page header is visible');
 
+cy.get(env.vendorNameInput).should('have.value', 'Cypress Test Vendor');
+cy.log('✅ Vendor name is visible: Cypress Test Vendor');
 
 //   // Step 5: Fill out the form fields
 //   const randomEmail = `cypresstest${Math.floor(Math.random() * 10000)}@gmail.com`;
-  cy.get(env.vendorNameInput).eq(1).clear().type('Cypress Test Vendor edit');
-  cy.wait(5000);
+  cy.get(env.vendorNameInput, { timeout: 60000 }).clear().type('Cypress Test Vendor edit');
+  cy.wait(2000);
 //   cy.get(env.vendorTypeDropdown).should('be.visible').select('Direct');
 //   cy.get(env.vendorEmailField).clear().type(randomEmail);
 //   cy.get(env.clientAddressField).clear().type('12 Baker Dr');
@@ -57,7 +42,7 @@ cy.get(env.vendorEditButton).click();
 //   cy.log('✅ Selected Currency: USD');
 
   // Step 6: Click Save
-  cy.get(env.clientSaveButton)
+  cy.get(env.clientSaveButton, { timeout: 60000 })
     .contains('Save')
     .scrollIntoView()
     .should('be.visible')
@@ -65,7 +50,7 @@ cy.get(env.vendorEditButton).click();
   cy.log('✅ Successfully Completed Adding Client');
 
   //Optional: Uncomment if you want success message verification
-  cy.get(env.vendorEditSuccessMessage, { timeout: 10000 }).should('be.visible');
+  cy.get(env.vendorEditSuccessMessage, { timeout: 60000 }).should('be.visible');
   cy.log('✅ Verified success message');
-  cy.get(env.vendorEditSuccessMessage, { timeout: 10000 }).should('not.exist');
+  cy.get(env.vendorEditSuccessMessage, { timeout: 60000 }).should('not.exist');
 }

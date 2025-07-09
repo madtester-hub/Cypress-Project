@@ -1,24 +1,26 @@
 //  Cypress & Environment
-import env from '../../../../cypress.env.json';
+const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { login } from "../../../support/D1_LoginGroups";
-import { d1_addvendorrates } from "../../../support/D1_AddVendorRatesGroups";
-import { d1_editvendorrates } from "../../../support/D1_EditVendorRatesGroups";
-import { d1_deletevendorrates } from "../../../support/D1_DeleteVendorRatesGroups";
+import { login } from "../../../support/Login/D1_LoginGroups";
+import { d1_addvendorrates } from "../../../support/Dispatch1/Vendors/D1_AddVendorRatesGroups";
+import { d1_editvendorrates } from "../../../support/Dispatch1/Vendors/D1_EditVendorRatesGroups";
+import { d1_deletevendorrates } from "../../../support/Dispatch1/Vendors/D1_DeleteVendorRatesGroups";
 
 //  Test block
 describe('Add, Edit, Delete Vendor Rates', () => {
 
   it('should login and navigate to dashboard',() => {
     cy.viewport(1920, 1080);
-    login(env.email, env.password);
+    
+    // Step 1: Perform login
+    login(Cypress.env('email'), Cypress.env('password'));
     cy.log('✅ Successfully logged in');
 
-    cy.get(env.taskDashboardHeader, { timeout: 60000 })
-      .should('be.visible')
-      .and('contain', 'Task Dashboard');
-    cy.log('✅ Task Dashboard loaded');
+    // Wait until Task Dashboard loads
+    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+      .should("be.visible")
+      .and("contain", "Task Dashboard");
 
     // Step 2: Navigate to contract
     d1_addvendorrates(); // Assumes internal validation

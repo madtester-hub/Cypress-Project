@@ -1,5 +1,5 @@
 //  Cypress & Environment
-import env from '../../cypress.env.json';
+const env = Cypress.env(); 
 
 export function d1_addclient() {
     cy.wait(5000);
