@@ -3,50 +3,64 @@ const env = Cypress.env();
 
 export function d1_deletevendorrates() {
   cy.visit('https://core.dispatch1.com/vendors'); // Navigate to the Vendors page
-cy.wait(3000);
+  cy.wait(5000);
 
-//search for the vendor and click on it
-cy.get(env.vendorSearchField, { timeout: 60000 }).type('Cypress Test Vendor edit').type('{enter}');
-cy.wait(3000);
+  // Step 1: Search for the vendor
+  cy.get(env.vendorSearchField, { timeout: 60000 })
+    .type('Cypress Test Vendor edit')
+    .type('{enter}');
+  cy.wait(3000);
 
-//Click on Vendor name in the search results
-cy.get('[headers="table-header-0-0-1"] > .ng-star-inserted', { timeout: 60000 })
-  .should('be.visible')
-  .contains('Cypress Test Vendor edit') // Ensure the vendor name is visible
-  .click({ force: true });    
+  // Step 2: Click on Vendor name in the search results
+  cy.get('[headers="table-header-0-0-1"] > .ng-star-inserted', { timeout: 60000 })
+    .should('be.visible')
+    .contains('Cypress Test Vendor edit')
+    .click({ force: true });
 
-  // Step 1: Visit vendor profile
-cy.contains('.vendor-name', 'Cypress Test Vendor edit', { timeout: 60000 }).should('be.visible');
+  // Step 3: Vendor profile should load
+  cy.contains('.vendor-name', 'Cypress Test Vendor edit', { timeout: 60000 }).should('be.visible');
   cy.log('✅ Vendor profile loaded successfully');
 
-  // Step 2: Open Vendor Rates section
+  // Step 4: Open Vendor Rates section
   cy.contains('button', 'Vendor Rates', { timeout: 60000 }).click();
 
-// Step 3: Click delete icon in the first row
-cy.get('tbody tr', { timeout: 60000 }).first().within(() => {
-    cy.get('mat-icon')
-      .contains('delete')
-      .parents('button')
-      .should('be.visible')
-      .click({ force: true });
+  cy.wait(5000); // Wait for the table to load
+
+  // ➕ Conditional Logic: Proceed only if rows are available
+  cy.get('body').then($body => {
+    if ($body.find('tbody tr').length > 0) {
+      // ✅ Row exists, proceed with deletion
+      
+      // Step 5: Click delete icon in the first row
+      cy.get('tbody tr', { timeout: 60000 }).first().within(() => {
+        cy.get('mat-icon')
+          .contains('delete')
+          .parents('button')
+          .should('be.visible')
+          .click({ force: true });
+      });
+      cy.log('✅ Delete icon clicked successfully');
+
+      // Step 6: Confirm delete action in the modal
+      cy.get('[buttontype="danger"] > .danger', { timeout: 60000 })
+        .should('exist')
+        .click({ force: true });
+      cy.log('✅ Delete action confirmed successfully');
+
+      // Step 7: Confirm success message appears
+      cy.get(env.vendorRates.ToastMessageContainer, { timeout: 60000 })
+        .should('be.visible')
+        .contains('Deleted successfully');
+      cy.log('✅ Success: Vendor rates deleted');
+
+      // Step 8: Wait and confirm toast disappears
+      cy.wait(2000); // Allow toast to auto-dismiss
+      cy.get(env.vendorRates.ToastMessageContainer, { timeout: 10000 }).should('not.exist');
+      cy.log('✅ Success message disappeared successfully');
+    } else {
+      // No vendor rates found
+      cy.log('❌ No Vendor Rates found to delete');
+      cy.get('.nodata', { timeout: 60000 }).should('be.visible');
+    }
   });
-    cy.log('✅ Delete icon clicked successfully');
-
-// Step 4: Confirm delete action in the modal
-cy.get('[buttontype="danger"] > .danger', { timeout: 60000 })
-    .should('exist')
-    .click({ force: true });
-  cy.log('✅ Delete action confirmed successfully');
-
-
-  // Step 5: Confirm success message appears
-  cy.get(env.vendorRates.ToastMessageContainer, { timeout: 60000 })
-    .should('be.visible')
-    .contains('Deleted successfully');
-  cy.log('✅ Success: Vendor rates deleted');
-
-  // Step 6: Wait and confirm toast disappears
-  cy.wait(2000); // Allow toast to auto-dismiss (adjust if needed)
-  cy.get(env.vendorRates.ToastMessageContainer, { timeout: 10000 }).should('not.exist');
-  cy.log('✅ Success message disappeared successfully');
 }

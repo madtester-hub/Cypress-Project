@@ -3,11 +3,11 @@ const env = Cypress.env();
 
 export function d1_editvendorrates() {
   cy.visit('https://core.dispatch1.com/vendors'); // Navigate to the Vendors page
-cy.wait(3000);
+cy.wait(5000);
 
 //search for the vendor and click on it
 cy.get(env.vendorSearchField, { timeout: 60000 }).type('Cypress Test Vendor edit').type('{enter}');
-cy.wait(3000);
+cy.wait(5000);
 
 //Click on Vendor name in the search results
 cy.get('[headers="table-header-0-0-1"] > .ng-star-inserted', { timeout: 60000 })

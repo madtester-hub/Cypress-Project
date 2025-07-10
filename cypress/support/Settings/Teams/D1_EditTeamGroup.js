@@ -2,8 +2,6 @@
 const env = Cypress.env(); 
 
 export function edit_team() {
-  cy.wait(5000);
-
   // Step 1: Visit Team Management page
   cy.visit('https://core.dispatch1.com/general/settings/manage-teams');
   cy.get('.custom-card > .title', { timeout: 20000 })

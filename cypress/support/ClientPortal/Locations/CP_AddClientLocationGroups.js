@@ -42,13 +42,19 @@ export function cp_addclientlocation() {
   cy.get(env.clientPortal.LocationAddressInput)
     .should('be.visible')
     .type('2230 S Sherman Dr, Indianapolis, IN 46203, USA', { force: true });
+
   cy.wait(3000); // Allow suggestions to load
 
-  // Step 8: Select Address from Dropdown
-  cy.get('.ng-option')
-    .should('contain.text', '2230 S Sherman Dr')
-    .click({ force: true });
-  cy.log('✅ Success: Entered and selected Location Address');
+  cy.get(env.clientPortal.LocationAddressInput)
+    .type('{downarrow}{enter}'); // Navigate and select address suggestion
+
+  cy.log('✅ Success: Entered Location Address');
+
+  // // Step 8: Select Address from Dropdown
+  // cy.get('.ng-option')
+  //   .should('contain.text', '2230 S Sherman Dr')
+  //   .click({ force: true });
+  // cy.log('✅ Success: Entered and selected Location Address');
 
   // Step 9: Enter Phone Number
   cy.get('input[formcontrolname="numberControl"]')

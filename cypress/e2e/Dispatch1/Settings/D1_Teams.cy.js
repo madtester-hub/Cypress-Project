@@ -22,6 +22,10 @@ describe('Add Team', () => {
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
+      //Clean up any existing teams
+        delete_team();
+        cy.log('✅ Clean up existing Teams');
+
         // Step 2: Add a new team
         add_team();
         cy.log('✅ Team added successfully');

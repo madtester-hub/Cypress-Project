@@ -5,8 +5,11 @@ export function d1_adddeal() {
   cy.wait(5000);
 
   // Step 1: Click on Opportunities 
-  cy.contains(env.Deals.OpportunitiesTabIcon, 'psychiatry').click();
-  cy.log('✅ Successfully Clicked Opportunities Tab Icon');
+  // cy.contains(env.Deals.OpportunitiesTabIcon, 'psychiatry').click();
+  // cy.log('✅ Successfully Clicked Opportunities Tab Icon');
+   // Step 1: Go to Deals page
+  cy.visit(env.Deals.DealsPageURL, { timeout: 60000 });
+  cy.log('✅ Successfully navigated to Deals page');
 
   // Step 2: Ensure header appears
   cy.get(env.Deals.DealPageHeader, { timeout: 20000 })

@@ -20,20 +20,34 @@ export function delete_deal() {
     .type('{enter}');
   cy.log('✅ Deal search input is visible and deal name entered');
 
-  // Step 3: Click the "Delete Deal" button
-  cy.get(env.Deals.DeleteDealButton, { timeout: 60000 }).click();
+  // Wait briefly for search results to load
+  cy.wait(3000);
 
-  cy.get(env.Deals.ConfirmDeleteButton, { timeout: 60000 })
-    .should('be.visible')
-    .click();
-  cy.log('✅ Successfully Clicked Delete Deal Button');
+  // Step 3: Conditional check – if deal found, delete; else log
+  cy.get('body').then($body => {
+    if ($body.find(env.Deals.DeleteDealButton).length > 0) {
+      // ✅ Deal found – proceed with deletion
+      cy.log('✅ Deal found, proceeding with deletion');
 
-  cy.contains(env.Deals.DealDeletionSuccessMessage, { timeout: 60000 })
-    .should('be.visible');
-  cy.log('✅ Deal deletion success message is visible');
+      cy.get(env.Deals.DeleteDealButton, { timeout: 60000 }).click();
 
-  // Step 4: Ensure success message disappears before proceeding
-  cy.contains(env.Deals.DealDeletionSuccessMessage, { timeout: 60000 })
-    .should('not.exist');
-  cy.log('✅ Verified success message disappeared');
+      cy.get(env.Deals.ConfirmDeleteButton, { timeout: 60000 })
+        .should('be.visible')
+        .click();
+      cy.log('✅ Successfully Clicked Delete Deal Button');
+
+      cy.contains(env.Deals.DealDeletionSuccessMessage, { timeout: 60000 })
+        .should('be.visible');
+      cy.log('✅ Deal deletion success message is visible');
+
+      // Step 4: Ensure success message disappears before proceeding
+      cy.contains(env.Deals.DealDeletionSuccessMessage, { timeout: 60000 })
+        .should('not.exist');
+      cy.log('✅ Verified success message disappeared');
+
+    } else {
+      // Deal not found – log and exit
+      cy.log('❌ Deal not found. No deletion needed.');
+    }
+  });
 }

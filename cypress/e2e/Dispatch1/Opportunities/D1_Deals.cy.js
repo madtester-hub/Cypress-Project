@@ -20,6 +20,10 @@ describe('Add Delete Deal', () => {
     cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
+
+    // Clean up any existing deals
+    delete_deal();
+    cy.log('✅ Cleaned up existing Deals');
                
     // Step 2: Add new Deal
     d1_adddeal();

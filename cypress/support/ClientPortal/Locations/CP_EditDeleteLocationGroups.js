@@ -28,12 +28,6 @@ export function cp_editdeletelocation() {
     .click();
   cy.log('✅ Success: Selected End Client');
 
-//   // Step 5: Verify the Location in the table
-//   cy.get('[headers="table-header-0-2-1"]')
-//     .should('contain', 'CP Cypress Test Location');
-//   cy.log('✅ Success: Verified Location Name in table');
-//   cy.wait(3000); // Allow suggestions to load
-
   // Step 6: Click edit icon
   cy.get('mat-icon')
     .contains('edit')
@@ -43,15 +37,6 @@ export function cp_editdeletelocation() {
   cy.contains('h1', 'Edit Location', { timeout: 60000 }).should('be.visible');
   cy.log('✅ Success: Edit Location page loaded');
 
-  // Step 8: Reload page
-//   cy.reload();
-
-//   // Step 9: Click on Autofill Address button
-//   cy.get('button.btn.btn-info.btn-sm')
-//     .contains('Autofill Address')
-//     .should('be.visible')
-//     .click();
-//   cy.log('✅ Success: Clicked Autofill Address button');
 
   // Step 10: Enter Address
   cy.get(env.clientPortal.LocationAddressInput)
@@ -92,12 +77,6 @@ export function cp_editdeletelocation() {
     .contains('Test End Client Portal #1')
     .click();
   cy.log('✅ Success: Selected End Client');
-
-//   // Step 16: Verify the Location in the table again
-//   cy.get('[headers="table-header-0-2-1"]')
-//     .should('contain', 'CP Cypress Test Location');
-//   cy.log('✅ Success: Verified Location Name in table');
-//   cy.wait(3000); // Allow suggestions to load
 
   // Step 17: Click delete icon
   cy.get('mat-icon')

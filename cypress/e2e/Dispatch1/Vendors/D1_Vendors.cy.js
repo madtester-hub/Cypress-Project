@@ -21,17 +21,18 @@ describe('Add, Edit, Delete Vendors', () => {
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
+    //clean up any existing vendors before starting the test
+    d1_deletevendor(); 
+    cy.log('✅ Cleaned up existing vendors');
+
     // Step 3: Add Vendor
-    d1_addvendor(); // Make sure this function includes all necessary validations
+    d1_addvendor();
     cy.log('✅ Vendor added');
 
     // Step 4: Edit Vendor
-    d1_editvendor(); // Make sure this function includes all necessary validations
+    d1_editvendor();
     cy.log('✅ Vendor edited');
 
-    // cy.reload(); // Refresh the page to ensure all changes are visible
-    // cy.wait(5000); // Wait for the page to refresh and load completely
-    
     // // Step 5: Delete Vendor 
     // d1_deletevendor(); // Make sure this function includes all necessary validations
     // cy.log('✅ Vendor deleted');
