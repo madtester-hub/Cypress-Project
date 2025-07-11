@@ -3,19 +3,20 @@ import 'cypress-wait-until';
 const env = Cypress.env(); 
 
 // Feature Support Functions
-import { login } from '../../../support/Login/D1_LoginGroups';
-import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
-import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
-import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
-import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
 import { add_activity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
 import { add_schedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
-import { po_scope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
-import { po_activities } from '../../../support/Dispatch1/Delivery/D1_POActivitiesGroups';
+import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
+import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { edit_po } from '../../../support/Dispatch1/Delivery/D1_EditPOGroup';
+import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { login } from '../../../support/Login/D1_LoginGroups';
+import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+import { po_activities2 } from '../../../support/Dispatch1/Delivery/D1_POActivities2Groups';
 import { po_assigntech } from '../../../support/Dispatch1/Delivery/D1_POAssignTechGroups';
 import { po_deliverables } from '../../../support/Dispatch1/Delivery/D1_PODeliverablesGroups';
+import { po_scope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
 import { ticket_financials } from '../../../support/Dispatch1/Delivery/D1_TicketFinancialsGroup';
-import { edit_po } from '../../../support/Dispatch1/Delivery/D1_EditPOGroup';
+import { totalAssignedCost_Margin } from '../../../support/Dispatch1/Delivery/D1_TotalAssignedCostAddMarginGroups';
 
 
 //  Test block
@@ -65,7 +66,7 @@ describe('Verify ticket Financials', () => {
     cy.log('✅ PO Scope added');
 
     // Step 14: Add PO Activity
-    po_activities();
+    po_activities2();
     cy.log('✅ PO Activity added');
 
     // Step 15: Add PO Deliverables
@@ -80,7 +81,11 @@ describe('Verify ticket Financials', () => {
     ticket_financials();
     cy.log('✅ Ticket financials verified');
 
-    cy.wait(5000); // Wait for any asynchronous operations to complete
-    cy.log('✅ Test completed successfully');``
+    // Step 18: Verify Total Assigned Cost with Margin
+    totalAssignedCost_Margin();
+    cy.log('✅ Total Assigned Cost with Margin verified');
+
+    cy.wait(3000); // Wait for any asynchronous operations to complete
+    cy.log('✅ Test completed successfully');
   });
 });

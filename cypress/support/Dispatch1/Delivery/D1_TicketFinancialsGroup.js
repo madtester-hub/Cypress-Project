@@ -3,6 +3,7 @@ const env = Cypress.env();
 
 export function ticket_financials() {
   const expectedPrice = '$60.00';
+  const expectedAuthCost = '$45.00';
   cy.reload(); // Refresh the page to ensure all elements are loaded
     // Step 6: Verify detail-level financials
   cy.get(env.ticketFinancials.TotalPrice, { timeout: 60000 })
@@ -14,7 +15,7 @@ export function ticket_financials() {
   cy.get(env.ticketFinancials.TotalAuthCost, { timeout: 60000 })
     .invoke('text')
     .then((text) => {
-      expect(text.trim()).to.eq(expectedPrice);
+      expect(text.trim()).to.eq(expectedAuthCost);
     });
 
 cy.visit(env.ticketFinancials.TicketsListURL);
@@ -57,7 +58,7 @@ cy.visit(env.ticketFinancials.TicketsListURL);
   cy.get(env.ticketFinancials.TotalAuthCostHeader, { timeout: 60000 })
     .invoke('text')
     .then((text) => {
-      expect(text.trim()).to.eq(expectedPrice);
+      expect(text.trim()).to.eq(expectedAuthCost);
     });
 
 
