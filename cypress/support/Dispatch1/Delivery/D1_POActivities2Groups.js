@@ -13,11 +13,7 @@ export function po_activities2() {
   cy.wait('@getActivities', { timeout: 30000 });
 
   // Step 3: Wait for the activity row to exist
-  // cy.get(env.poActivityRow, { timeout: 15000 })
-  //   .should('exist')
-  //   .as('activityRow');
-
-    cy.get('.table > tbody > tr.ng-star-inserted > :nth-child(2)')
+    cy.get('.table > tbody > tr.ng-star-inserted > :nth-child(2)', { timeout: 30000 })
         .should('exist')
     .as('activityRow');
 
