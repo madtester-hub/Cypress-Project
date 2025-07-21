@@ -1,10 +1,12 @@
 //  Cypress & Environment
 import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements.js";
+const el = elements();
 const env = Cypress.env(); 
 
 //  Feature Support Functions
 import { login } from '../../../support/Login/D1_LoginGroups';
-import { d1_addtechnician } from "../../../support/Dispatch1/Technicians/D1_AddTechnicianGroups";       
+import { d1AddTechnician } from "../../../support/Dispatch1/Technicians/D1_AddTechnicianGroups";       
 
 //  Test block
 describe('Add Technician', () => {
@@ -12,16 +14,16 @@ describe('Add Technician', () => {
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(Cypress.env('email'), Cypress.env('password'));
+    login(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
     // Step 2: Add a new technician
-    d1_addtechnician();
+    d1AddTechnician();
     cy.log('✅ Technician added successfully');
     });
 });

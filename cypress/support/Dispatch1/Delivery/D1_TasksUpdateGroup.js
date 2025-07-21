@@ -2,8 +2,8 @@
 import 'cypress-wait-until';
 import 'cypress-real-events/support';
 import { taskManagerPin } from './D1_TaskManagerPinGroups';
-
-const env = Cypress.env();
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
 export function tasksUpdate() {
   const taskSelector = (accordionId, nthChild) =>
@@ -14,10 +14,10 @@ export function tasksUpdate() {
   cy.wait(3000);
 
   // Step 1: Click Ticket accordion to expand
-  cy.contains(env.TasksUpdate.TicketAccordion, 'Ticket', { timeout: 10000 }).click();
+  cy.contains(el.tasksUpdate.ticketAccordion, 'Ticket', { timeout: 10000 }).click();
   cy.log('✅ Expanded Ticket accordion');
 
- // Step 2: Staged Tasks
+  // Step 2: Staged Tasks
   cy.get(taskSelector('ng-tns-c84663556-9', 2), { timeout: 10000 }).click();   // Add Site
   cy.log('✅ Clicked Add Site task');
 
@@ -69,23 +69,23 @@ export function tasksUpdate() {
   cy.log('✅ Clicked Confirm Financials task');
 
   // Step 5: Wait for toast to disappear
-  cy.get(env.toastMsg.AutoUpdate, { timeout: 10000 }).should('be.visible');
+  cy.get(el.toastMsg.autoUpdate, { timeout: 10000 }).should('be.visible');
   cy.log('ℹ️ Toast message appeared');
 
-  cy.get(env.toastMsg.AutoUpdate, { timeout: 60000 }).should('not.exist');
+  cy.get(el.toastMsg.autoUpdate, { timeout: 60000 }).should('not.exist');
   cy.log('✅ Toast message disappeared');
 
   // Step 6: Final accordion & tasks
-  cy.contains(env.TasksUpdate.FinalAccordion, 'Ticket', { timeout: 10000 }).click();
+  cy.contains(el.tasksUpdate.finalAccordion, 'Ticket', { timeout: 10000 }).click();
   cy.log('✅ Re-expanded Ticket accordion');
 
-  cy.get(env.TasksUpdate.FinalTask_InternalSource).click();
+  cy.get(el.tasksUpdate.finalTaskInternalSource).click();
   cy.log('✅ Clicked Internal Source task');
 
-  cy.get(env.TasksUpdate.FinalTask_SubmitInvoice).click();
+  cy.get(el.tasksUpdate.finalTaskSubmitInvoice).click();
   cy.log('✅ Clicked Submit Invoice to Client task');
 
-  cy.get(env.TasksUpdate.FinalTask_ConfirmReceipt).click();
+  cy.get(el.tasksUpdate.finalTaskConfirmReceipt).click();
   cy.log('✅ Clicked Confirm Receipt of Payment task');
 
   // Step 7: Sidebar check
@@ -94,17 +94,17 @@ export function tasksUpdate() {
   cy.log('🔄 Page reloaded');
 
   // Step 8: Wait until Ticket status is visible
-  cy.get(env.TasksUpdate.TicketStatusLabel, { timeout: 60000 }).should('be.visible');
+  cy.get(el.tasksUpdate.ticketStatusLabel, { timeout: 60000 }).should('be.visible');
   cy.log('✅ Ticket status label is visible');
 
   // Step 9: Pin Task Manager sidebar
   taskManagerPin();
 
   // Step 10: Verify ticket task and status
-  cy.get(env.TasksUpdate.TicketStatusLabel).should('contain', 'Client Complete');
+  cy.get(el.tasksUpdate.ticketStatusLabel).should('contain', 'Client Complete');
   cy.log('✅ Ticket status: Client Complete');
 
-  cy.get(env.TasksUpdate.TaskStatusPill, { timeout: 30000 }).should('be.visible');
+  cy.get(el.tasksUpdate.taskStatusPill, { timeout: 30000 }).should('be.visible');
   cy.log('✅ Task status: Client Complete');
 
   // Step 11: Intercept tickets search request
@@ -112,11 +112,11 @@ export function tasksUpdate() {
   cy.log('🔍 Intercepted ticket search request');
 
   // Step 12: Visit ticket list and search
-  cy.visit(env.ticketFinancials.TicketsListURL);
+  cy.visit(el.ticketFinancials.ticketsListUrl);
   cy.wait(5000);
   cy.log('📄 Visited Tickets list page');
 
-  cy.get(env.editTicket.SearchInput, { timeout: 60000 })
+  cy.get(el.editTicket.searchInput, { timeout: 60000 })
     .should('be.visible')
     .then(($input) => {
       if ($input.val().trim().length > 0) {
@@ -130,13 +130,13 @@ export function tasksUpdate() {
   cy.wait('@fetchTickets');
   cy.log('✅ Ticket search request completed');
 
-  cy.get(env.editTicket.Row, { timeout: 10000 }).should('have.length.greaterThan', 0);
+  cy.get(el.editTicket.row, { timeout: 10000 }).should('have.length.greaterThan', 0);
   cy.log('✅ Ticket row(s) found');
 
-  cy.get(env.editTicket.Row).first().find(env.editTicket.Link).should('be.visible');
+  cy.get(el.editTicket.row).first().find(el.editTicket.link).should('be.visible');
   cy.log('✅ Clickable link found in first ticket row');
 
   // Step 13: Final verify ticket status in list page
-  cy.get(env.TasksUpdate.TicketListStatusCell).should('contain', 'Client Complete');
+  cy.get(el.tasksUpdate.ticketListStatusCell).should('contain', 'Client Complete');
   cy.log('✅ Verified ticket status in list: Client Complete');
 }

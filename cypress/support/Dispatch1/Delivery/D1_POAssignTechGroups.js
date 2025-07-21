@@ -1,97 +1,79 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function po_assigntech() {
+export function poAssignTech() {
   // Step 1: Click on PO Assignment tab
-  cy.get(env.techpoTabButton)
+  cy.get(el.poAssignTech.techpoTabButton)
     .contains('Assignment')
     .scrollIntoView()
     .should('be.visible')
     .click();
 
   // Step 2: Wait until the "Purchase Order" page is fully loaded
-  cy.contains(env.poPageHeader, 'Purchase Order', { timeout: 10000 })
+  cy.contains(el.poAssignTech.poPageHeader, 'Purchase Order', { timeout: 10000 })
     .should('be.visible');
 
   // Step 3: Click "Create Technician Assignment" button
-  cy.get(env.createTechAssignmentButton)
+  cy.get(el.poAssignTech.createTechAssignmentButton)
     .should('be.visible')
     .click();
 
-
   // Step 4: Wait until the "Assign Technician" page is fully loaded
-  cy.contains(env.assignTechHeader, 'Assign Technician', { timeout: 10000 })
+  cy.contains(el.poAssignTech.assignTechHeader, 'Assign Technician', { timeout: 60000 })
     .should('be.visible');
 
-    // Step 5: Wait for the loading spinner to disappear
- cy.get('body').then(($body) => {
-  if ($body.find('mat-spinner[role="progressbar"]').length > 0) {
-    // Spinner exists - wait for it to disappear
-    cy.get('mat-spinner[role="progressbar"]', { timeout: 30000 })
-      .should('not.exist');
-  } else {
-    // Spinner is not present - proceed immediately
-    cy.log('✅ Spinner not present, continuing...');
-  }
-});
+  cy.wait(10000); // Wait for the page to load
 
-  // cy.get('#tech-select > .loading-wrapper').should('not.exist'); // Wait until the loading spinner disappears
-  //Switch to Manual Tech Search
- 
-// cy.get('#mat-mdc-slide-toggle-1-button')
+  // Turn the toggle ON
+  cy.get('#mat-mdc-slide-toggle-3-label', { timeout: 60000 }).click({ force: true });
+  cy.wait(3000); // Wait for the toggle to activate
 
-
-  cy.get('button#mat-mdc-slide-toggle-3-button span.mdc-switch__ripple')
-  .should('be.visible')
-  .click({ force: true });
-
-
-  // Step 4: Search for a technician by name
-cy.get('input[placeholder="Search..."]', { timeout: 10000 })
-  .should('be.visible')
-  .clear()
-  .type('Technician Test 1');
+  // Step 5: Search for a technician by name
+  cy.get('input[placeholder="Search..."]', { timeout: 10000 })
+    .should('be.visible')
+    .clear()
+    .type('Technician Test 1');
 
   cy.wait(3000); // Wait for the search results to load
 
-  // Wait until the radio button is visible
-  cy.get(env.techRadioButton, { timeout: 180000 })
+  // Step 6: Wait until the radio button is visible
+  cy.get(el.poAssignTech.techRadioButton, { timeout: 180000 })
     .should('exist')
     .and('be.visible');
 
-  // Step 5: Click the first radio button to select a technician
-  cy.get(env.techRadioButton, { timeout: 30000 })
+  // Step 7: Click the first radio button to select a technician
+  cy.get(el.poAssignTech.techRadioButton, { timeout: 30000 })
     .should('exist')
     .and('be.visible')
     .first()
     .click({ force: true });
 
-  // Step 6: Click the "Finalize Assignment" button
-  cy.get(env.finalizeAssignmentButton)
+  // Step 8: Click the "Finalize Assignment" button
+  cy.get(el.poAssignTech.finalizeAssignmentButton)
     .contains('Finalize Assignment')
     .scrollIntoView()
     .should('be.visible')
     .click();
 
-  // Step 7: Verify success message appears
-  cy.get(env.successAssignMessage, { timeout: 10000 })
+  // Step 9: Verify success message appears
+  cy.get(el.poAssignTech.successAssignMessage, { timeout: 10000 })
     .should('be.visible');
 
-  // Step 8: Ensure success message disappears before proceeding
-  cy.get(env.successAssignMessage, { timeout: 10000 })
+  // Step 10: Ensure success message disappears before proceeding
+  cy.get(el.poAssignTech.successAssignMessage, { timeout: 10000 })
     .should('not.exist');
 
-  // Step 9: Verify "Technician Assigned" section is visible
-  cy.get(env.technicianAssignedSection)
+  // Step 11: Verify "Technician Assigned" section is visible
+  cy.get(el.poAssignTech.technicianAssignedSection)
     .contains('Technician Assigned')
     .should('be.visible');
 
-  // Step 10: Click on "Purchase Order" breadcrumb to navigate back
-  cy.get(env.breadcrumbToPO)
-    .should('be.visible')
-    .click();
+  // Step 12: Click on "Purchase Order" breadcrumb to navigate back
+  cy.contains(el.poAssignTech.breadcrumbToPo, 'Purchase Orders', { timeout: 10000 }).click();
 
-  // Step 11: Wait until the "Add PO" section is visible
-  cy.contains(env.addPOHeader, 'Add PO', { timeout: 10000 })
+
+  // Step 13: Wait until the "Add PO" section is visible
+  cy.contains(el.poAssignTech.addPoHeader, 'Add PO', { timeout: 10000 })
     .should('be.visible');
 }

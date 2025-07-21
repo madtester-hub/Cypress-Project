@@ -1,158 +1,150 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Elements
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function add_schedule() {
+export function addSchedule() {
   // Step 1: Click on Schedules tab
-  cy.get(env.schedulesTabButton)
+  cy.get(el.schedulesTabButton)
     .should('be.visible')
     .click();
 
   // Step 2: Click on Add Schedule
-  cy.get(env.addScheduleButton)
+  cy.get(el.addScheduleButton)
     .should('be.visible')
     .click();
 
   // Step 3: Ensure modal appears
-  cy.get(env.scheduleModalContainer, { timeout: 20000 })
+  cy.get(el.scheduleModalContainer, { timeout: 20000 })
     .should('exist')
     .and('be.visible');
 
   // Step 4: Ensure modal header appears
-  cy.get(env.scheduleModalHeader, { timeout: 10000 })
+  cy.get(el.scheduleModalHeader, { timeout: 10000 })
     .should('contain', 'Add Schedule');
 
   // Step 5: Open calendar
-  cy.get(env.calendarOpenButton)
+  cy.get(el.calendarOpenButton)
     .should('be.visible')
     .click();
 
   // Step 6: Click on Next month button
-  cy.get(env.calendarNextButton)
+  cy.get(el.calendarNextButton)
     .should('be.visible')
     .click();
 
-  // Step 7: Select start date the 30th day of the month
-  cy.contains(env.calendarCellSelector, '30')
+  // Step 7: Select start date (30th day of month)
+  cy.contains(el.calendarCellSelector, '30')
     .should('be.visible')
     .click({ force: true });
 
-  // // Select end date
-  // cy.contains(env.calendarCell30, '30')
-  //   .should('be.visible')
-  //   .click({ force: true });
-
-      // Select end date
-  cy.contains(env.calendarCellSelector, '30')
-  .should('be.visible')
-  .click({ force: true });
+  // Select end date (also 30)
+  cy.contains(el.calendarCellSelector, '30')
+    .should('be.visible')
+    .click({ force: true });
 
   // Step 8: Wait for selection to register
   cy.wait(1000);
 
   // Step 9: Enter time manually (09:00 AM)
-  cy.get(env.timePickerButton,{ timeout: 10000 })
+  cy.get(el.timePickerButton, { timeout: 10000 })
     .should('be.visible')
-    .click(); // Click the time picker button to activate it
-    cy.wait(1000);
-
-    cy.get('.cancel')
     .click();
-    cy.wait(5000);
 
-  cy.get(env.hourInput,{ timeout: 10000 })
-    // .should('be.visible')
-    .click({ force: true }) // sometimes needed to trigger focus
-    .clear({ force: true }) // if there's a default value
+  cy.wait(1000);
+  cy.get('.cancel').click();
+  cy.wait(5000);
+
+  cy.get(el.hourInput, { timeout: 10000 })
+    .click({ force: true })
+    .clear({ force: true })
     .type('09:00 AM', { force: true });
 
-    cy.get('.submit')
-    .click();
-    cy.wait(5000);
+  cy.get('.submit').click();
+  cy.wait(5000);
 
   // Step 10: Click Save
-  cy.get(env.scheduleSaveButton)
+  cy.get(el.scheduleSaveButton)
     .should('be.visible')
     .click();
 
   // Step 11: Verify success message
-  cy.get(env.scheduleSuccessMessage)
+  cy.get(el.scheduleSuccessMessage)
     .should('be.visible');
 
-  // Step 12: Wait for 2 seconds
+  // Step 12: Wait for 5 seconds
   cy.wait(5000);
 
   // Step 13: Click on Edit Schedule button
-  cy.get(env.editScheduleButton)
+  cy.get(el.editScheduleButton)
     .should('be.visible')
     .click();
 
   // Step 14: Wait for modal to appear
-  cy.get(env.scheduleModalContainer, { timeout: 20000 })
+  cy.get(el.scheduleModalContainer, { timeout: 20000 })
     .should('exist')
     .and('be.visible');
 
   // Step 15: Verify modal title
-  cy.get(env.scheduleModalHeader, { timeout: 10000 })
+  cy.get(el.scheduleModalHeader, { timeout: 10000 })
     .should('contain', 'Edit Schedule');
 
   // Step 16: Enter new date and time
-  cy.get(env.datePickerInput)
+  cy.get(el.datePickerInput)
     .should('be.visible')
     .click();
 
   // Step 17: Select month and year
-  cy.get(env.monthYearButton)
+  cy.get(el.monthYearButton)
     .should('be.visible')
     .click();
-  cy.get(env.selectYear2025)
+  cy.get(el.selectYear2025)
     .should('be.visible')
     .click();
-  cy.get(env.selectMonthNovember)
+  cy.get(el.selectMonthNovember)
     .should('be.visible')
     .click();
 
   // Step 18: Select the day (December 30, 2025)
-  cy.get(env.selectDayDecember30)
+  cy.get(el.selectDayDecember30)
     .should('be.visible')
     .click();
 
   // Step 19: Ensure the time picker is visible
-  cy.get(env.timePickerContainer)
+  cy.get(el.timePickerContainer)
     .should('be.visible');
 
   // Step 20: Set hour to 09
-  cy.get(env.publishHourInput)
+  cy.get(el.publishHourInput)
     .clear()
     .type('09');
 
   // Step 21: Set minutes to 00
-  cy.get(env.minuteInput)
+  cy.get(el.minuteInput)
     .clear()
     .type('00');
 
   // Step 22: Confirm the selected date & time
-  cy.get(env.confirmDateTimeButton)
+  cy.get(el.confirmDateTimeButton)
     .should('be.visible')
     .click();
 
   // Step 23: Click Save
-  cy.get(env.scheduleSaveButton)
+  cy.get(el.scheduleSaveButton)
     .should('be.visible')
     .click();
 
-// Toast: Task "Add Schedule"
-cy.get(env.toastMsg.AutoUpdate, { timeout: 10000 })
-  .should('be.visible')
-  .contains('Task "Add Schedule" has been automatically completed.');
-cy.log('✅ Toast message for Add Schedule appears successfully');
+  // Toast: Task "Add Schedule"
+  cy.get(el.toastMsg.autoUpdate, { timeout: 10000 })
+    .should('be.visible')
+    .contains('Task "Add Schedule" has been automatically completed.');
+  cy.log('✅ Toast message for Add Schedule appears successfully');
 
   // Step 24: Verify success message
-  cy.get(env.updateScheduleSuccessMessage)
+  cy.get(el.updateScheduleSuccessMessage)
     .should('be.visible');
 
-  // Step 25: Ensure success message disappears before proceeding (optional)
-  // cy.get(env.scheduleSuccessMessage, { timeout: 10000 }) 
-  //   .should('not.exist');
+  // Step 25: Optional - ensure success message disappears
+  // cy.get(el.scheduleSuccessMessage, { timeout: 10000 }).should('not.exist');
 
   cy.log("✅ Success message appeared and disappeared.");
 }

@@ -1,9 +1,10 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Elements
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function add_activity() {
+export function addActivity() {
   // Step 1: Click on Activities tab
-  cy.contains(env.activitiesTabButton, 'Activities')
+  cy.contains(el.activitiesTabButton, 'Activities')
     .should('be.visible')
     .click();
 
@@ -14,37 +15,37 @@ export function add_activity() {
   });
 
   // Step 3: Click "Add Activity" after ensuring it's visible
-  cy.contains(env.addActivityButton, 'Add Activity')
+  cy.contains(el.addActivityButton, 'Add Activity')
     .should('be.visible')
     .click();
 
   // Step 4: Ensure modal appears
-  cy.get(env.modalContainer, { timeout: 20000 })
+  cy.get(el.modalContainer, { timeout: 20000 })
     .should('exist')
     .and('be.visible');
 
   // Step 5: Ensure modal header appears
-  cy.get(env.modalHeader, { timeout: 10000 })
+  cy.get(el.modalHeader, { timeout: 10000 })
     .should('contain', 'Add Activity');
 
-    cy.wait(5000); // Wait for 5 seconds to ensure the modal is fully loaded
+  cy.wait(5000); // Wait for 5 seconds to ensure the modal is fully loaded
 
   // Function to search and select the activity with retry limit
   const searchAndSelectActivity = (retryCount = 0) => {
     const maxRetries = 3;
 
-    cy.get(env.activityInput)
+    cy.get(el.activityInput)
       .should('be.visible')
       .type('Automation Test Activity');
 
-    cy.get(env.activityRow, { timeout: 10000 })
+    cy.get(el.activityRow, { timeout: 10000 })
       .should('be.visible')
       .then(($activity) => {
         if ($activity.is(':visible')) {
           cy.wrap($activity).click();
         } else {
           if (retryCount < maxRetries) {
-            cy.clear(env.activityCheckbox);
+            cy.clear(el.activityCheckbox);
             cy.wait(5000);
             searchAndSelectActivity(retryCount + 1);
           } else {
@@ -53,25 +54,25 @@ export function add_activity() {
         }
       });
 
-    cy.get(env.activityCheckbox, { timeout: 10000 }).click({ force: true });
+    cy.get(el.activityCheckbox, { timeout: 10000 }).click({ force: true });
   };
 
   // Step 6: Search and select activity
   searchAndSelectActivity();
 
   // Step 9: Click on Save Activity
-  cy.get(env.activitySaveButton).click({ force: true });
+  cy.get(el.activitySaveButton).click({ force: true });
 
   // Toast: Task "Add Activities"
-  cy.get(env.toastMsg.AutoUpdate, { timeout: 10000 })
-  .should('be.visible')
-  .contains('Task "Add Activities" has been automatically completed.');
-cy.log('✅ Toast message for Add Activities appears successfully');
+  cy.get(el.toastMsg.autoUpdate, { timeout: 10000 })
+    .should('be.visible')
+    .contains('Task "Add Activities" has been automatically completed.');
+  cy.log('✅ Toast message for Add Activities appears successfully');
 
   // Step 10: Confirm success message appears
-  cy.get(env.activitySuccessMessage, { timeout: 10000 })
+  cy.get(el.activitySuccessMessage, { timeout: 10000 })
     .should('be.visible');
 
   // Step 11: Ensure success message disappears before proceeding
-  cy.get(env.imageSuccess).should('not.exist');
+  cy.get(el.imageSuccess).should('not.exist');
 }

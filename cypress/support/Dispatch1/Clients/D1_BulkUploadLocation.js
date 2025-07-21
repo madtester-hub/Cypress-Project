@@ -1,31 +1,32 @@
 //  Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function d1_bulkuploadlocaton() {
+export function d1BulkUploadLocaton() {
   // Step 1: Wait for the page to load
   cy.wait(5000);
 
   // Step 2: Click on Clients tab (ensure visibility before clicking)
-  cy.get(env.clientsTabIcon).contains('store').should('be.visible').click();
+  cy.get(el.clientsTabIcon).contains('store').should('be.visible').click();
   cy.log('✅ Successfully Clicked Clients');
 
   // Step 3: Ensure the Clients page header appears
-  cy.get(env.clientsPageHeader).contains('Clients').should('be.visible');
+  cy.get(el.clientsPageHeader).contains('Clients').should('be.visible');
   cy.log('✅ Clients page header is visible');
 
   // Step 4: Clear and type in Search field
-  cy.get(env.clientSearchField).clear().type('Cypress Test Client');
+  cy.get(el.clientSearchField).clear().type('Cypress Test Client');
   cy.log('✅ Cleared and typed in Search field: Cypress Test Client');
 
   // Step 5: Verify client is visible in the table and click it
-  cy.get(env.clientTable)
+  cy.get(el.clientTable)
     .contains('Cypress Test Client')
     .should('be.visible')
     .click();
   cy.log('✅ Clicked on client "Cypress Test Client" to open details');
 
   // Wait for client details page to load
-  cy.get(env.clientTitle).should('be.visible').contains('Cypress Test Client (Direct)');
+  cy.get(el.clientTitle).should('be.visible').contains('Cypress Test Client (Direct)');
   cy.log('✅ Client Details page is visible');
 
   // Step 7: Click on Add Location button
@@ -37,7 +38,7 @@ export function d1_bulkuploadlocaton() {
   cy.log('✅ Bulk Location Upload page is visible');
 
 // Step 14: Attach file to the hidden input field
-cy.get(env.deliverableFileInput)
+cy.get(el.deliverableFileInput)
   .should('exist')
   .attachFile('SampleClientSites.xlsx', { force: true });
 cy.log('✅ File SampleClientSites.xlsx attached successfully');

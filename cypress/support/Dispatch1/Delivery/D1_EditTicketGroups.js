@@ -1,21 +1,23 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+import 'cypress-wait-until';
+const el = elements();
 
-export function edit_ticket() {
+export function editTicket() {
   // Step 1: Click on the second tab button
-  cy.get(env.editTicket.TabButton, { timeout: 60000 })
+  cy.get(el.editTicket.tabButton, { timeout: 60000 })
     .should('be.visible')
     .click();
 
   // Step 2: Ensure the Tickets tab is fully loaded
-  cy.get(env.editTicket.TabHeader, { timeout: 60000 })
+  cy.get(el.editTicket.tabHeader, { timeout: 60000 })
     .should('contain', 'Tickets');
 
-    cy.reload(); // Refresh the page to ensure all elements are loaded
+  cy.reload(); // Refresh the page to ensure all elements are loaded
 
   // Step 3: Get the search input field and clear if it's not empty
   cy.wait(5000);
-  cy.get(env.editTicket.SearchInput, { timeout: 60000 })
+  cy.get(el.editTicket.searchInput, { timeout: 60000 })
     .should('be.visible')
     .then(($input) => {
       if ($input.val().trim().length > 0) {
@@ -25,33 +27,22 @@ export function edit_ticket() {
     .type('Cypress Test Ticket');
 
   // Step 4: Wait for search results to appear dynamically
-  cy.get(env.editTicket.Row, { timeout: 5000 }).should('have.length.greaterThan', 0);
+  cy.get(el.editTicket.row, { timeout: 5000 }).should('have.length.greaterThan', 0);
 
   // Step 5: Click on the first search result safely
   cy.intercept('GET', '**/tickets?*').as('fetchTickets');
   cy.wait('@fetchTickets');
   
-  cy.get(env.editTicket.Row)
-    .should('have.length.above', 0);
-
-  // cy.wait(10000);
-
-  // cy.get(env.editTicket.Row, { timeout: 5000 }).first()
-  //   .find(env.editTicket.Link)
-  //   .should('be.visible')
-  //   .click();
-
-  cy.get(env.editTicket.Row)
-  .should('have.length.greaterThan', 0)
-  .first()
-  .find(env.editTicket.Link)
-  .should('be.visible')
-  .click({ force: true });
-
+  cy.get(el.editTicket.row)
+    .should('have.length.above', 0)
+    .first()
+    .find(el.editTicket.link)
+    .should('be.visible')
+    .click({ force: true });
 
   // Step 6: Wait until the "Ticket Details" page loads completely
   cy.waitUntil(() => 
-    cy.get(env.editTicket.DetailsHeader).should('contain', 'Ticket Details'),
+    cy.get(el.editTicket.detailsHeader).should('contain', 'Ticket Details'),
     { timeout: 10000, interval: 500 }
   );
 

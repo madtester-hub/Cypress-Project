@@ -1,63 +1,59 @@
 //  Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function d1_addvendor() {
+export function d1AddVendor() {
   cy.wait(5000);
 
   // Step 1: Click on Vendors
-  cy.contains(env.clientsTabIcon, 'tools_ladder').click();
+  cy.contains(el.clientsTabIcon, 'tools_ladder').click();
   cy.log('✅ Successfully Clicked Vendors');
 
   // Step 2: Ensure header appears
-  cy.get(env.clientsPageHeader, { timeout: 20000 })
+  cy.get(el.clientsPageHeader, { timeout: 20000 })
     .contains('Vendors')
     .should('be.visible');
   cy.log('✅ Vendors page header is visible');
 
-//   // Wait for spinner to disappear before clicking Add Vendor
-//   cy.get('.spinner-image').should('not.exist');
-cy.wait(5000);
+  cy.wait(5000);
 
   // Step 3: Click the "Add Vendor" button
-  cy.contains(env.addClientsButton, 'Add Vendor')
+  cy.contains(el.addClientsButton, 'Add Vendor')
     .should('be.visible')
     .click();
   cy.log('✅ Successfully Clicked Add Vendor');
 
   // Step 4: Ensure header appears
-  cy.get(env.addVendorHeader)
+  cy.get(el.addVendorHeader)
     .contains('Basic Profile')
     .should('be.visible');
   cy.log('✅ Add Vendor page header is visible');
 
   // Step 5: Fill out the form fields
   const randomEmail = `cypresstest${Math.floor(Math.random() * 10000)}@gmail.com`;
-  // cy.get(env.vendorNameInput).eq(1).type('Cypress Test Vendor');
-  cy.get(env.vendorNameInput).type('Cypress Test Vendor');
-  cy.get(env.vendorTypeDropdown).should('be.visible').select('Direct');
-  cy.get(env.vendorEmailField).clear().type(randomEmail);
-  cy.get(env.clientAddressField).clear().type('12 Baker Dr');
-  cy.get(env.vendorStateProvinceField).clear().type('GA');
-  cy.get(env.clientCityField).clear().type('Savannah');
-  cy.get(env.vendorBusinessPhoneField).clear().type('1234567890');
-  cy.get(env.vendorCountryDropdown).should('be.visible').select('71'); // United States
-  cy.get(env.vendorZipPostalCodeField).clear().type('31410');
-  cy.get(env.vendorPaymentTypeDropdown).scrollIntoView().should('be.visible').select('Check');  // Select the "Check" option
-  cy.get(env.vendorPaymentTermsDropdown).should('be.visible').select('Net 30');
-  cy.get(env.vendorCurrencyInput)
-    .should('be.visible')
-     .select('USD')
+  cy.get(el.vendorNameInput).type('Cypress Test Vendor');
+  cy.get(el.vendorTypeDropdown).should('be.visible').select('Direct');
+  cy.get(el.vendorEmailField).clear().type(randomEmail);
+  cy.get(el.clientAddressField).clear().type('12 Baker Dr');
+  cy.get(el.vendorStateProvinceField).clear().type('GA');
+  cy.get(el.clientCityField).clear().type('Savannah');
+  cy.get(el.vendorBusinessPhoneField).clear().type('1234567890');
+  cy.get(el.vendorCountryDropdown).should('be.visible').select('71'); // United States
+  cy.get(el.vendorZipPostalCodeField).clear().type('31410');
+  cy.get(el.vendorPaymentTypeDropdown).scrollIntoView().should('be.visible').select('Check');
+  cy.get(el.vendorPaymentTermsDropdown).should('be.visible').select('Net 30');
+  cy.get(el.vendorCurrencyInput).should('be.visible').select('USD');
   cy.log('✅ Selected Currency: USD');
 
   // Step 6: Click Save
-  cy.get(env.clientSaveButton)
+  cy.get(el.clientSaveButton)
     .contains('Save')
     .should('be.visible')
-    .click({force: true});
+    .click({ force: true });
   cy.log('✅ Successfully Clicked Save');
 
-  //Optional: Uncomment if you want success message verification
-  cy.get(env.ticketSuccessMessage, { timeout: 10000 }).should('be.visible');
+  // Optional: Uncomment if you want success message verification
+  cy.get(el.ticketSuccessMessage, { timeout: 10000 }).should('be.visible');
   cy.log('✅ Verified success message');
-  cy.get(env.ticketSuccessMessage, { timeout: 10000 }).should('not.exist');
+  cy.get(el.ticketSuccessMessage, { timeout: 10000 }).should('not.exist');
 }

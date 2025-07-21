@@ -1,21 +1,23 @@
 // Cypress & Environment
 import 'cypress-wait-until';
-const env = Cypress.env();
+import { elements } from "../../../support/Elements/elements.js";
+const el = elements();
+const env = Cypress.env(); 
 
 // Feature Support Functions
 import { login } from "../../../support/Login/D1_LoginGroups";
-import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
-import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
-import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
-import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
-import { add_activity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
-import { add_schedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
-import { po_scope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
-import { po_activities } from '../../../support/Dispatch1/Delivery/D1_POActivitiesGroups';
-import { po_assigntech } from '../../../support/Dispatch1/Delivery/D1_POAssignTechGroups';
-import { po_deliverables } from '../../../support/Dispatch1/Delivery/D1_PODeliverablesGroups';
-import { po_reviewtech } from '../../../support/Dispatch1/Delivery/D1_ReviewTechGroups';
-import { edit_po } from '../../../support/Dispatch1/Delivery/D1_EditPOGroup';
+import { navigateContract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+import { addTicket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { editTicket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { addSite } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
+import { addActivity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
+import { addSchedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
+import { poScope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
+import { poActivities } from '../../../support/Dispatch1/Delivery/D1_POActivitiesGroups';
+import { poAssignTech } from '../../../support/Dispatch1/Delivery/D1_POAssignTechGroups';
+import { poDeliverables } from '../../../support/Dispatch1/Delivery/D1_PODeliverablesGroups';
+import { poReviewTech } from '../../../support/Dispatch1/Delivery/D1_ReviewTechGroups';
+import { editPo } from '../../../support/Dispatch1/Delivery/D1_EditPOGroup';
 
 // Test block
 describe('Add ticket, update details, PO details, assign and review technician', () => {
@@ -24,60 +26,60 @@ describe('Add ticket, update details, PO details, assign and review technician',
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(Cypress.env('email'), Cypress.env('password'));
+    login(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
     // Step 2: Navigate to contract
-    navigate_contract();
+    navigateContract();
     cy.log('✅ Navigated to contract');
 
     // Step 3: Add a new ticket
-    add_ticket();
+    addTicket();
     cy.log('✅ Ticket added');
 
     // Step 4: Edit the ticket
-    edit_ticket();
+    editTicket();
     cy.log('✅ Ticket edited');
 
     // Step 5: Add site
-    add_site();
+    addSite();
     cy.log('✅ Site added');
 
     // Step 6: Add activity
-    add_activity();
+    addActivity();
     cy.log('✅ Activity added');
 
     // Step 7: Add schedule
-    add_schedule();
+    addSchedule();
     cy.log('✅ Schedule added');
 
     // Step 8: Click on Buy tab
-    edit_po();
+    editPo();
     cy.log('✅ Buy tab clicked');
 
     // Step 13: Add PO Scope
-    po_scope();
+    poScope();
     cy.log('✅ PO Scope added');
 
     // Step 14: Add PO Activity
-    po_activities();
+    poActivities();
     cy.log('✅ PO Activity added');
 
     // Step 15: Add PO Deliverables
-    po_deliverables();
+    poDeliverables();
     cy.log('✅ PO Deliverables added');
 
     // Step 16: Assign Technician
-    po_assigntech();
+    poAssignTech();
     cy.log('✅ PO Assigned Technician');
 
     // Step 17: Review technician
-    po_reviewtech();
+    poReviewTech();
     cy.log('✅ Review technician');
     
   });

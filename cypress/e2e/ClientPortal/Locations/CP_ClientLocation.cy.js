@@ -1,12 +1,13 @@
 //  Cypress & Environment
-import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { cp_addclientlocation } from '../../../support/ClientPortal/Locations/CP_AddClientLocationGroups';
-import { cp_editdeletelocation } from '../../../support/ClientPortal/Locations/CP_EditDeleteLocationGroups';
-import { cp_login } from '../../../support/ClientPortal/Login/CP_LoginGroups';
-import { cp_deletelocation } from '../../../support/ClientPortal/Locations/CP_DeleteClientLocationGroups';
+import { cpAddClientLocation } from '../../../support/ClientPortal/Locations/CP_AddClientLocationGroups';
+import { cpEditDeleteLocation } from '../../../support/ClientPortal/Locations/CP_EditDeleteLocationGroups';
+import { cpLogin} from '../../../support/ClientPortal/Login/CP_LoginGroups';
+import { cpDeleteLocation } from '../../../support/ClientPortal/Locations/CP_DeleteClientLocationGroups';
 
 //  Test block
 describe('Client Portal - Add location', () => {
@@ -14,27 +15,26 @@ describe('Client Portal - Add location', () => {
     cy.viewport(1920, 1080);
 
     // Step 1: Log in to the Client Portal
-    cp_login(env.email, env.password);
+    cpLogin(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Step 2: Wait for the dashboard to load
-    cy.get(env.clientPortal.Dashboard, { timeout: 50000 }).should('be.visible');
+    cy.get(el.clientPortal.dashboard, { timeout: 50000 }).should('be.visible');
     cy.log('✅ Dashboard is visible');
 
-    //clean up any existing locations
-    cp_deletelocation();
+        //clean up any existing locations
+    cpDeleteLocation();
     cy.log('✅ Existing locations cleaned up'); 
-
     // Step 3: Add a new location
-    cp_addclientlocation();
+    cpAddClientLocation();
     cy.log('✅ Location added via Locations tab');
 
         //clean up any existing locations
-    cp_deletelocation();
+    cpDeleteLocation();
     cy.log('✅ Existing locations cleaned up'); 
 
     // // Step 4: Edit and delete location
-    // cp_editdeletelocation();
+    // cpEditDeleteLocation();
     // cy.log('✅ Location edited and deleted successfully');
   });
 });

@@ -1,4 +1,4 @@
-export function d1_searchDeleteClient() {
+export function d1SearchDeleteClient() {
         // Click the edit icon
         cy.get('mat-icon[data-mat-icon-type="font"]').contains('edit').click();
         cy.log('✅ Clicked Edit icon');

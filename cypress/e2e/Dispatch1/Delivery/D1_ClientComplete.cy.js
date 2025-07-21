@@ -1,11 +1,13 @@
 // Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
 // Feature Support Functions (Alphabetized)
-import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
-import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { addTicket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { editTicket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
 import { login } from '../../../support/Login/D1_LoginGroups';
-import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+import { navigateContract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
 import { taskManagerPin } from '../../../support/Dispatch1/Delivery/D1_TaskManagerPinGroups';
 import { tasksUpdate } from '../../../support/Dispatch1/Delivery/D1_TasksUpdateGroup';
 
@@ -15,33 +17,31 @@ describe('Add ticket and complete Task workflow', () => {
 
     // Step 1: Perform login
     login(env.email, env.password);
-    cy.log('✅ Login - Successful');
+    cy.log('✅ Successfully logged in');
 
-    // Step 2: Wait for Task Dashboard to load
-    cy.get(env.taskDashboardHeader, { timeout: 60000 })
+    // Wait until Task Dashboard loads
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
-    cy.log('✅ Task Dashboard - Loaded');
 
-    // Step 3: Navigate to contract
-    navigate_contract();
+    // Step 2: Navigate to contract
+    navigateContract();
     cy.log('✅ Contract - Navigated');
 
-    // Step 4: Add a new ticket
-    add_ticket();
+    // Step 3: Add a new ticket
+    addTicket();
     cy.log('✅ Ticket - Added');
 
-    // Step 5: Edit the ticket
-    edit_ticket();
+    // Step 4: Edit the ticket
+    editTicket();
     cy.log('✅ Ticket - Edited');
 
-    // Step 6: Pin the Task Manager sidebar
+    // Step 5: Pin the Task Manager sidebar
     taskManagerPin();
     cy.log('✅ Task Manager - Sidebar pinned');
 
-    // Step 7: Update and complete all tasks
+    // Step 6: Update and complete all tasks
     tasksUpdate();
     cy.log('✅ Tasks - Updated and completed');
-
   });
 });

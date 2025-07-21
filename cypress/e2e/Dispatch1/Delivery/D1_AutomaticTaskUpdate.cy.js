@@ -1,52 +1,53 @@
 //  Cypress & Environment
-import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
-//  Feature Support Functions
-import { add_activity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
-import { add_schedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
-import { add_site } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
-import { add_ticket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
-import { edit_ticket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
-import { login } from '../../support/Login/D1_LoginGroups';
-import { navigate_contract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+// Feature Support Functions
+import { login } from "../../../support/Login/D1_LoginGroups";
+import { navigateContract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
+import { addTicket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
+import { editTicket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { addSite } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
+import { addActivity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
+import { addSchedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
 
-//  Test block
+// Test block
 describe('Automatic task update', () => {
   it('should show toast message for Automatic task update', () => {
     cy.viewport(1920, 1080);
 
     // Step 1: Perform login
-    login(Cypress.env('email'), Cypress.env('password'));
+    login(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
     // Step 2: Navigate to contract
-    navigate_contract();
+    navigateContract();
     cy.log('✅ Navigated to contract');
 
     // Step 3: Add a new ticket
-    add_ticket();
+    addTicket();
     cy.log('✅ Ticket added');
 
     // Step 4: Edit the ticket
-    edit_ticket();
+    editTicket();
     cy.log('✅ Ticket edited');
 
     // Step 5: Add site
-    add_site();
+    addSite();
     cy.log('✅ Site added');
 
     // Step 6: Add activity
-    add_activity();
+    addActivity();
     cy.log('✅ Activity added');
 
     // Step 7: Add schedule
-    add_schedule();
+    addSchedule();
     cy.log('✅ Schedule added');
   });
 });

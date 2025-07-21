@@ -1,9 +1,10 @@
 //  Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements.js";
+const el = elements();
 
 export function d1_addtechnician() {
   // Step 1: Visit technician profile
-  cy.visit(env.techURLProfile);
+  cy.visit(el.techUrlProfile);
   cy.contains('h1, h2, h3', 'Technicians', { timeout: 10000 }).should('be.visible');
   cy.log('✅ Technician page loaded successfully');
 
@@ -33,11 +34,11 @@ export function d1_addtechnician() {
   cy.log('✅ Entered technician details successfully');
 
   // Step 5: Enter and select address
-  cy.get(env.addressInput)
+  cy.get(el.addressInput)
     .type('2050 E Charleston Blvd, Las Vegas, NV 89104', { force: true, timeout: 60000 });
 
 // Wait until dropdown options are rendered
-cy.get(env.addressDropdown, { timeout: 10000 })
+cy.get(el.addressDropdown, { timeout: 10000 })
   .should('contain.text', '2050 E Charleston Blvd', { timeout: 3000 })
   .contains('2050 E Charleston Blvd')
   .click({ force: true });
@@ -61,7 +62,7 @@ cy.get(env.addressDropdown, { timeout: 10000 })
   cy.log('✅ Verified success message disappeared');
 
     // Step 1: Visit technician profile
-  cy.visit(env.techURLProfile);
+  cy.visit(el.techUrlProfile);
   cy.contains('h1, h2, h3', 'Technicians', { timeout: 10000 }).should('be.visible');
   cy.log('✅ Technician page loaded successfully');
 

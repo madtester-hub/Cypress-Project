@@ -1,11 +1,14 @@
 //  Cypress & Environment
 import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements.js";
+const el = elements();
 const env = Cypress.env(); 
+
 
 //  Feature Support Functions
 import { login } from '../../../support/Login/D1_LoginGroups';
-import { d1_adddeal } from '../../../support/Opportunities/D1_AddDealGroups';          
-import { delete_deal } from '../../../support/Opportunities/D1_DeleteDealGroup';
+import { d1AddDeal } from '../../../support/Opportunities/D1_AddDealGroups';          
+import { deleteDeal } from '../../../support/Opportunities/D1_DeleteDealGroup';
 
 //  Test block
 describe('Add Delete Deal', () => {
@@ -13,24 +16,24 @@ describe('Add Delete Deal', () => {
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(Cypress.env('email'), Cypress.env('password'));
+    login(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
     // Clean up any existing deals
-    delete_deal();
+    deleteDeal();
     cy.log('✅ Cleaned up existing Deals');
                
     // Step 2: Add new Deal
-    d1_adddeal();
+    d1AddDeal();
     cy.log('✅ Deal added successfully');
 
     // Step 3: Delete the Deal
-    delete_deal();
+    deleteDeal();
     cy.log('✅ Deal deleted successfully');
 
        // Step 4: Verify Deal deletion scripts here

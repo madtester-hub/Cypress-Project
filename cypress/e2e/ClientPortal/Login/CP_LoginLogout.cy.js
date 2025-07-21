@@ -1,9 +1,11 @@
 //  Cypress & Environment
 import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements";
 const env = Cypress.env(); 
+const el = elements();
 
 //  Feature Support Functions
-import { cp_login } from '../../../support/ClientPortal/Login/CP_LoginGroups';
+import { cpLogin } from '../../../support/ClientPortal/Login/CP_LoginGroups';
 
 describe('Client Portal Login and Logout', () => {
   it('should login and logout in Client Portal', () => {
@@ -11,8 +13,8 @@ describe('Client Portal Login and Logout', () => {
     const { email, password } = env;
 
     cy.log('✅ Logging in to Client Portal');
-    cp_login(email, password);
-    cy.get(env.clientPortal.Dashboard, { timeout: 50000 }).should('be.visible');
+    cpLogin(email, password);
+    cy.get(el.clientPortal.dashboard, { timeout: 50000 }).should('be.visible');
     cy.log('✅ Dashboard is visible');
 
     cy.log('Logging out of Client Portal');

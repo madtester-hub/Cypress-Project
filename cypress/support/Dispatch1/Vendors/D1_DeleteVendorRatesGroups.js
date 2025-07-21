@@ -1,12 +1,13 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function d1_deletevendorrates() {
+export function d1DeleteVendorRates() {
   cy.visit('https://core.dispatch1.com/vendors'); // Navigate to the Vendors page
   cy.wait(5000);
 
   // Step 1: Search for the vendor
-  cy.get(env.vendorSearchField, { timeout: 60000 })
+  cy.get(el.vendorSearchField, { timeout: 60000 })
     .type('Cypress Test Vendor edit')
     .type('{enter}');
   cy.wait(3000);
@@ -30,7 +31,7 @@ export function d1_deletevendorrates() {
   cy.get('body').then($body => {
     if ($body.find('tbody tr').length > 0) {
       // ✅ Row exists, proceed with deletion
-      
+
       // Step 5: Click delete icon in the first row
       cy.get('tbody tr', { timeout: 60000 }).first().within(() => {
         cy.get('mat-icon')
@@ -48,14 +49,14 @@ export function d1_deletevendorrates() {
       cy.log('✅ Delete action confirmed successfully');
 
       // Step 7: Confirm success message appears
-      cy.get(env.vendorRates.ToastMessageContainer, { timeout: 60000 })
+      cy.get(el.vendorRates.toastMessageContainer, { timeout: 60000 })
         .should('be.visible')
         .contains('Deleted successfully');
       cy.log('✅ Success: Vendor rates deleted');
 
       // Step 8: Wait and confirm toast disappears
       cy.wait(2000); // Allow toast to auto-dismiss
-      cy.get(env.vendorRates.ToastMessageContainer, { timeout: 10000 }).should('not.exist');
+      cy.get(el.vendorRates.toastMessageContainer, { timeout: 10000 }).should('not.exist');
       cy.log('✅ Success message disappeared successfully');
     } else {
       // No vendor rates found

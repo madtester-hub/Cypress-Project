@@ -1,9 +1,10 @@
 //  Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function cp_editdeletelocation() {
+export function cpEditDeleteLocation() {
   // Step 1: Click Locations tab
-  cy.get(env.clientPortal.Locations)
+  cy.get(el.clientPortal.locations)
     .should('be.visible')
     .click();
   cy.log('✅ Success: Clicked Locations tab');
@@ -20,10 +21,10 @@ export function cp_editdeletelocation() {
   cy.log('✅ Success: Searched for Location');
 
   // Step 4: Search for the End Client
-  cy.get(env.clientPortal.EndClientDropdown)
+  cy.get(el.clientPortal.endClientDropdown)
     .first()
     .type('Test End Client Portal #1', { timeout: 10000 });
-  cy.get(env.clientPortal.DropdownOption)
+  cy.get(el.clientPortal.dropdownOption)
     .contains('Test End Client Portal #1')
     .click();
   cy.log('✅ Success: Selected End Client');
@@ -39,7 +40,7 @@ export function cp_editdeletelocation() {
 
 
   // Step 10: Enter Address
-  cy.get(env.clientPortal.LocationAddressInput)
+  cy.get(el.clientPortal.locationAddressInput)
     .should('be.visible')
     .type('1611 N Meridian St, Indianapolis, IN 46202, United States', { force: true });
   cy.wait(3000); // Allow suggestions to load
@@ -58,8 +59,8 @@ export function cp_editdeletelocation() {
   cy.log('✅ Success: Clicked Save Location button');
 
   // Step 13: Verify Success Message
-  cy.get(env.clientPortal.SuccessMessage, { timeout: 10000 }).should('be.visible');
-  cy.get(env.clientPortal.SuccessMessage, { timeout: 10000 }).should('not.exist');
+  cy.get(el.clientPortal.successMessage, { timeout: 10000 }).should('be.visible');
+  cy.get(el.clientPortal.successMessage, { timeout: 10000 }).should('not.exist');
   cy.log('✅ Success: Location saved and confirmation verified');
 
   // Step 14: Search for the added Location again
@@ -70,10 +71,10 @@ export function cp_editdeletelocation() {
   cy.log('✅ Success: Searched for Location');
 
   // Step 15: Search for the End Client again
-  cy.get(env.clientPortal.EndClientDropdown)
+  cy.get(el.clientPortal.endClientDropdown)
     .first()
     .type('Test End Client Portal #1', { timeout: 10000 });
-  cy.get(env.clientPortal.DropdownOption)
+  cy.get(el.clientPortal.dropdownOption)
     .contains('Test End Client Portal #1')
     .click();
   cy.log('✅ Success: Selected End Client');
@@ -107,10 +108,10 @@ export function cp_editdeletelocation() {
   cy.log('✅ Success: Searched for Location');
 
   // Step 21: Search for the End Client
-  cy.get(env.clientPortal.EndClientDropdown)
+  cy.get(el.clientPortal.endClientDropdown)
     .first()
     .type('Test End Client Portal #1', { timeout: 10000 });
-  cy.get(env.clientPortal.DropdownOption)
+  cy.get(el.clientPortal.dropdownOption)
     .contains('Test End Client Portal #1')
     .click();
   cy.log('✅ Success: Selected End Client');

@@ -1,10 +1,12 @@
 //  Cypress & Environment
 import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
 //  Feature Support Functions
 import { login } from '../../../support/Login/D1_LoginGroups';
-import { contract_upload } from '../../../support/Dispatch1/Delivery/D1_ContractUploadGroup';
+import { contractUpload } from '../../../support/Dispatch1/Delivery/D1_ContractUploadGroup';
 
 //  Test block
 describe('Contract Document Upload', () => {
@@ -12,16 +14,16 @@ describe('Contract Document Upload', () => {
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(Cypress.env('email'), Cypress.env('password'));
+    login(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
     // Step 3: Click on the "Documents" tab and upload
-    contract_upload();
+    contractUpload();
     cy.log('✅ Contract document uploaded');
   });
 });

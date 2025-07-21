@@ -1,9 +1,10 @@
 //  Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function cp_deletelocation() {
+export function cpDeleteLocation() {
   // Step 1: Click Locations tab
-  cy.get(env.clientPortal.Locations)
+  cy.get(el.clientPortal.locations)
     .should('be.visible')
     .click();
   cy.log('✅ Success: Clicked Locations tab');
@@ -20,10 +21,10 @@ export function cp_deletelocation() {
   cy.log('✅ Success: Searched for Location');
 
   // Step 4: Search for the End Client
-  cy.get(env.clientPortal.EndClientDropdown)
+  cy.get(el.clientPortal.endClientDropdown)
     .first()
     .type('Test End Client Portal #1', { timeout: 10000 });
-  cy.get(env.clientPortal.DropdownOption)
+  cy.get(el.clientPortal.dropdownOption)
     .contains('Test End Client Portal #1')
     .click();
   cy.log('✅ Success: Selected End Client');
@@ -62,10 +63,10 @@ export function cp_deletelocation() {
         .should('be.visible')
         .clear()
         .type('CP Cypress Test Location');
-      cy.get(env.clientPortal.EndClientDropdown)
+      cy.get(el.clientPortal.endClientDropdown)
         .first()
         .type('Test End Client Portal #1', { timeout: 10000 });
-      cy.get(env.clientPortal.DropdownOption)
+      cy.get(el.clientPortal.dropdownOption)
         .contains('Test End Client Portal #1')
         .click();
       cy.wait('@searchLocations').then(({ response }) => {

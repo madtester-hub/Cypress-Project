@@ -1,28 +1,29 @@
 //  Cypress & Environment
-import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { cp_login } from '../../../support/ClientPortal/Login/CP_LoginGroups';
-import { cp_addticket } from '../../../support/ClientPortal/MyTickets/CP_CreateTicketGroups';
+import { cpLogin } from '../../../support/ClientPortal/Login/CP_LoginGroups';
+import { cpAddTicket } from '../../../support/ClientPortal/MyTickets/CP_CreateTicketGroups';
 
 //  Test block
 describe('Visit different origins', () => {
   it('should login and work across multiple origins', () => {
     cy.viewport(1920, 1080);
 
-    const { email, password, cpDashboard, taskDashboardHeader } = require('../../../../cypress.env.json');
+    const { email, password } = require('../../../../cypress.env.json');
 
     // Step 1: Log in to Client Portal
-    cp_login(email, password);
+    cpLogin(email, password);
     cy.log('✅ Successfully logged in');
 
-    // Step 2: Wait for dashboard to load
-    cy.get(env.clientPortal.Dashboard, { timeout: 50000 }).should('be.visible');
+    // Step 2: Wait for the dashboard to load
+    cy.get(el.clientPortal.dashboard, { timeout: 50000 }).should('be.visible');
     cy.log('✅ Dashboard is visible');
 
     // Step 3: Create a new ticket
-    cp_addticket();
+    cpAddTicket();
     cy.log('✅ Ticket created in client portal');
 
     // Step 4: Logout from Client Portal
@@ -33,8 +34,8 @@ describe('Visit different origins', () => {
     // Step 5: Intercept B2C redirect URL
     cy.intercept('GET', '**/b2c_1_dispatch3_signupsignin/**').as('b2cRedirect');
 
-    // Step 6: Visit Core site
-    cy.visit('https://core.dispatch1.com');
+    // // Step 6: Visit Core site
+    // cy.visit('https://core.dispatch1.com');
 
     // Step 7: Trigger B2C login
     cy.origin('https://core.dispatch1.com', () => {
@@ -61,7 +62,7 @@ describe('Visit different origins', () => {
 
     // Step 11: Wait for Task Dashboard to load
     cy.origin('https://core.dispatch1.com', {
-      args: { taskDashboardHeader }
+      args: { taskDashboardHeader: el.taskDashboardHeader }
     }, ({ taskDashboardHeader }) => {
       cy.get(taskDashboardHeader, { timeout: 60000 })
         .should('be.visible')
@@ -72,8 +73,8 @@ describe('Visit different origins', () => {
     // Step 12: Navigate to contract page
     cy.origin('https://core.dispatch1.com', {
       args: {
-        contractDetailsPage: env.contract.DetailsPage,
-        contractHeader: env.contract.Header
+        contractDetailsPage: el.contract.detailsPage,
+        contractHeader: el.contract.header
       }
     }, ({ contractDetailsPage, contractHeader }) => {
       cy.visit(contractDetailsPage);
@@ -88,13 +89,13 @@ describe('Visit different origins', () => {
 
     cy.origin('https://core.dispatch1.com', {
       args: {
-        ticketTabButton: env.editTicket.TabButton,
-        ticketTabHeader: env.editTicket.TabHeader,
-        ticketRow: env.editTicket.Row,
-        ticketSearchInput: env.editTicket.SearchInput,
-        ticketDetailsHeader: env.editTicket.DetailsHeader,
-        buyTabIcon: env.buyTabIcon,
-        ticketEmailLabel: env.ticketEmailLabel,
+        ticketTabButton: el.editTicket.tabButton,
+        ticketTabHeader: el.editTicket.tabHeader,
+        ticketRow: el.editTicket.row,
+        ticketSearchInput: el.editTicket.searchInput,
+        ticketDetailsHeader: el.editTicket.detailsHeader,
+        buyTabIcon: el.buyTabIcon,
+        ticketEmailLabel: el.sticketEmailLabel
       }
     }, ({
       ticketTabButton,
@@ -116,12 +117,12 @@ describe('Visit different origins', () => {
       cy.wait('@fetchTickets');
       cy.get(ticketRow, { timeout: 30000 }).should('have.length.greaterThan', 0);
 
-      // Step 4: Find the ticket link and extract ticket number
+      // Step 4: Extract ticket number
       cy.get(ticketRow).first().find('a[href*="/ticket"]').first()
         .should('be.visible')
         .invoke('attr', 'href')
         .then((href) => {
-          const ticketNum = href.split('/').pop(); // Extract ticket number
+          const ticketNum = href.split('/').pop();
           cy.wrap(ticketNum).as('cpTicketNumber');
         });
 
@@ -140,10 +141,9 @@ describe('Visit different origins', () => {
       // Step 7: Click the filtered ticket link
       cy.get(ticketRow).first().within(() => {
         cy.get('a[href*="/ticket"]')
-          .should('exist') // Ensure the element is in the DOM
-          .should('be.visible') // Ensure it's rendered
+          .should('exist')
+          .should('be.visible')
           .then(($link) => {
-            // Manually wrap and click — avoids stale element issues
             cy.wrap($link).click({ force: true });
           });
       });
@@ -152,7 +152,7 @@ describe('Visit different origins', () => {
       cy.get(ticketDetailsHeader, { timeout: 10000 })
         .should('contain', 'Ticket Details');
 
-      cy.wait(2000); // Optional: wait for full page load
+      cy.wait(2000);
 
       // Step 9: Click on Email tab
       cy.get(buyTabIcon)
@@ -160,13 +160,13 @@ describe('Visit different origins', () => {
         .should('be.visible')
         .click();
 
-      cy.wait(3000); // Optional: wait for full page load
+      cy.wait(3000);
 
-      // Step 10: Wait until conversation view loads
+      // Step 10: Wait for conversation view
       cy.contains(ticketEmailLabel, 'No Conversation Selected', { timeout: 10000 })
         .should('be.visible');
     });
 
-    // Step 16: (Optional) Verify email content inline if needed
+    // Step 14: (Optional) Final verification or teardown
   });
 });

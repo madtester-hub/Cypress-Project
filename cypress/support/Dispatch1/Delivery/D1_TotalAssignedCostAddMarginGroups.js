@@ -1,7 +1,8 @@
 // Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function totalAssignedCost_Margin() {
+export function totalAssignedCostMargin() {
   const expectedPrice = '$60.00';
   const totalAssignedCost = '$45.00';
 
@@ -12,10 +13,10 @@ export function totalAssignedCost_Margin() {
 
   cy.reload(); // Refresh the page to ensure all elements are loaded
 
-  cy.visit(env.ticketFinancials.TicketsListURL);
+  cy.visit(el.ticketFinancials.ticketsListUrl);
 
   cy.wait(5000);
-  cy.get(env.editTicket.SearchInput)
+  cy.get(el.editTicket.searchInput)
     .should('be.visible')
     .then(($input) => {
       if ($input.val().trim().length > 0) {
@@ -24,34 +25,34 @@ export function totalAssignedCost_Margin() {
     })
     .type('Cypress Test Ticket');
 
-  cy.get(env.editTicket.Row, { timeout: 5000 }).should('have.length.greaterThan', 0);
+  cy.get(el.editTicket.row, { timeout: 5000 }).should('have.length.greaterThan', 0);
 
   cy.intercept('GET', '**/tickets?*').as('fetchTickets');
   cy.wait('@fetchTickets');
 
-  cy.get(env.editTicket.Row)
+  cy.get(el.editTicket.row)
     .should('have.length.above', 0);
 
-  cy.get(env.editTicket.Row, { timeout: 5000 }).first()
-    .find(env.editTicket.Link)
+  cy.get(el.editTicket.row, { timeout: 5000 }).first()
+    .find(el.editTicket.link)
     .should('be.visible');
 
   // Verify Total Price
-  cy.get(env.ticketFinancials.TotalPriceHeader, { timeout: 60000 })
+  cy.get(el.ticketFinancials.totalPriceHeader, { timeout: 60000 })
     .invoke('text')
     .then((text) => {
       expect(text.trim()).to.eq(expectedPrice);
     });
 
   // Verify Total Assigned Cost
-  cy.get(env.ticketFinancials.TotalAuthCostHeader, { timeout: 60000 })
+  cy.get(el.ticketFinancials.totalAuthCostHeader, { timeout: 60000 })
     .invoke('text')
     .then((text) => {
       expect(text.trim()).to.eq(totalAssignedCost);
     });
 
   // Verify Computed Margin
-  cy.get(env.ticketFinancials.MarginHeader, { timeout: 60000 })
+  cy.get(el.ticketFinancials.marginHeader, { timeout: 60000 })
     .invoke('text')
     .then((text) => {
       expect(text.trim()).to.eq(computedMargin);

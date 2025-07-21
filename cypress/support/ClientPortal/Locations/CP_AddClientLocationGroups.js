@@ -1,10 +1,10 @@
-
 //  Cypress & Environment
-const env = Cypress.env(); 
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function cp_addclientlocation() {
+export function cpAddClientLocation() {
   // Step 1: Click Locations tab
-  cy.get(env.clientPortal.Locations)
+  cy.get(el.clientPortal.locations)
     .should('be.visible')
     .click();
   cy.log('✅ Success: Clicked Locations tab');
@@ -24,10 +24,10 @@ export function cp_addclientlocation() {
   cy.log('✅ Success: Add Location page loaded');
 
   // Step 5: Select End Client
-  cy.get(env.clientPortal.EndClientDropdown)
+  cy.get(el.clientPortal.endClientDropdown)
     .first()
     .type('Test End Client Portal #1', { timeout: 10000 });
-  cy.get(env.clientPortal.DropdownOption)
+  cy.get(el.clientPortal.dropdownOption)
     .contains('Test End Client Portal #1')
     .click();
   cy.log('✅ Success: Selected End Client');
@@ -39,13 +39,13 @@ export function cp_addclientlocation() {
   cy.log('✅ Success: Entered Location Name');
 
   // Step 7: Enter Address
-  cy.get(env.clientPortal.LocationAddressInput)
+  cy.get(el.clientPortal.locationAddressInput)
     .should('be.visible')
     .type('2230 S Sherman Dr, Indianapolis, IN 46203, USA', { force: true });
 
   cy.wait(3000); // Allow suggestions to load
 
-  cy.get(env.clientPortal.LocationAddressInput)
+  cy.get(el.clientPortal.locationAddressInput)
     .type('{downarrow}{enter}'); // Navigate and select address suggestion
 
   cy.log('✅ Success: Entered Location Address');
@@ -71,8 +71,8 @@ export function cp_addclientlocation() {
   cy.log('✅ Success: Clicked Save Location button');
 
   // Step 11: Verify Success Message
-  cy.get(env.clientPortal.SuccessMessage, { timeout: 10000 }).should('be.visible');
-  cy.get(env.clientPortal.SuccessMessage, { timeout: 10000 }).should('not.exist');
+  cy.get(el.clientPortal.successMessage, { timeout: 10000 }).should('be.visible');
+  cy.get(el.clientPortal.successMessage, { timeout: 10000 }).should('not.exist');
   cy.log('✅ Success: Location saved and confirmation verified');
 
   // // Step 12: Search for the added Location

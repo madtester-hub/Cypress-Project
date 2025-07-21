@@ -1,9 +1,11 @@
 //  Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
 // Feature Support Functions
 import { login } from "../../../support/Login/D1_LoginGroups";
-import { bulkupload_ticket } from "../../../support/Dispatch1/Delivery/D1_BulkUploadTicket";
+import { bulkUploadTicket } from "../../../support/Dispatch1/Delivery/D1_BulkUploadTicket";
 
 
 //  Test block
@@ -12,16 +14,16 @@ describe('Bulk Upload D1 ticket', () => {
     cy.viewport(1920, 1080);
     
     // Step 1: Perform login
-    login(Cypress.env('email'), Cypress.env('password'));
+    login(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Wait until Task Dashboard loads
-    cy.get(Cypress.env('taskDashboardHeader'), { timeout: 60000 })
+    cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
     // Step 4: Add location
-    bulkupload_ticket(); // Ensure this function correctly adds the location
+    bulkUploadTicket(); // Ensure this function correctly adds the location
     cy.log('✅ Tickets added');
   });
 });

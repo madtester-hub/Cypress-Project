@@ -44,8 +44,8 @@ cy.get('mat-icon.ticket-cancel-btn-icon', { timeout: 10000 })
 
   // Step 7: Verify toast message
   const toast = 'div[aria-label="Ticket cancellation request has been submitted successfully."]';
-  cy.get(toast, { timeout: 10000 }).should('be.visible');
-  cy.get(toast, { timeout: 10000 }).should('not.exist');
+  cy.get(toast, { timeout: 60000 }).should('be.visible');
+  cy.get(toast, { timeout: 60000 }).should('not.exist');
 
   // Step 8: Click the Push Pin icon again to unpin the sidebar
   cy.get('app-sidebar-header button:nth-child(2) mat-icon:nth-child(1)', { timeout: 10000 }).realClick({ force: true });

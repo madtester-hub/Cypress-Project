@@ -1,4 +1,4 @@
-export function cp_login(email, password) {
+export function cpLogin(email, password) {
   // Step 1: Visit the client portal
   cy.visit('https://client.dispatch1.com/',{timeout: 120000});
   cy.clearCookies();

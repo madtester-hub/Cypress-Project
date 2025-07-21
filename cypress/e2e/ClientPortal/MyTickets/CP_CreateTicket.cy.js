@@ -1,10 +1,11 @@
 //  Cypress & Environment
-import 'cypress-wait-until';
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 const env = Cypress.env(); 
 
 //  Feature Support Functions
-import { cp_addticket } from '../../../support/ClientPortal/MyTickets/CP_CreateTicketGroups';
-import { cp_login } from '../../../support/ClientPortal/Login/CP_LoginGroups';
+import { cpAddTicket } from '../../../support/ClientPortal/MyTickets/CP_CreateTicketGroups';
+import { cpLogin } from '../../../support/ClientPortal/Login/CP_LoginGroups';
 
 //  Test block
 describe('Client Portal - Add Ticket Flow', () => {
@@ -12,19 +13,19 @@ describe('Client Portal - Add Ticket Flow', () => {
     cy.viewport(1920, 1080);
 
     // Step 1: Log in to the Client Portal
-    cp_login(env.email, env.password);
+    cpLogin(env.email, env.password);
     cy.log('✅ Successfully logged in');
 
     // Step 2: Wait for the dashboard to load
-    cy.get(env.clientPortal.Dashboard, { timeout: 50000 }).should('be.visible');
+    cy.get(el.clientPortal.dashboard, { timeout: 50000 }).should('be.visible');
     cy.log('✅ Dashboard is visible');
 
     // Step 3: Add a new ticket
-    cp_addticket();
+    cpAddTicket();
     cy.log('✅ Ticket added');
 
     // Step 4: Navigate to My Tickets and extract ticket number
-    cy.get(env.clientPortal.MyTicketsLink).should('be.visible').click();
+    cy.get(el.clientPortal.myTicketsLink).should('be.visible').click();
     cy.log('✅ Success: Clicked My Tickets');
 
     cy.contains('h1', 'My Tickets', { timeout: 60000 }).should("be.visible");

@@ -1,9 +1,10 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
-export function po_activities() {
+export function poActivities() {
   // Step 1: Click the Activities tab
-  cy.get(env.poTabButton)
+  cy.get(el.poTabButton)
     .scrollIntoView()
     .should('be.visible')
     .click();
@@ -12,52 +13,53 @@ export function po_activities() {
   cy.intercept('GET', '**/api/PurchaseOrder/**/activities').as('getActivities');
   cy.wait('@getActivities', { timeout: 30000 });
 
-  // Step 3: Wait for the activity row to exist
-  // cy.get(env.poActivityRow, { timeout: 15000 })
-  //   .should('exist')
-  //   .as('activityRow');
+  // Step 3: Click dropdown and select option
+  cy.get('.mat-mdc-select-placeholder', { timeout: 30000 }).click();
+  cy.get('#mat-option-2 > .mdc-list-item__primary-text', { timeout: 30000 }).click();
 
-    cy.get('.table > tbody > tr.ng-star-inserted > :nth-child(2)')
-        .should('exist')
+  // Step 4: Wait for the activity row to be visible
+  cy.get('.table > tbody > tr.ng-star-inserted > :nth-child(2)')
+    .should('exist')
     .as('activityRow');
 
-  // Step 4: Click the activity row
+  // Step 5: Click the activity row
   cy.get('@activityRow')
     .should('be.visible')
     .click();
 
-  // Step 5: Wait for the checkbox to appear and click it
-  cy.get(env.poActivityCheckbox, { timeout: 15000 })
+  // Step 6: Wait for the checkbox to appear and click it
+  cy.get(el.poActivityCheckbox, { timeout: 15000 })
     .should('exist')
     .should('be.visible')
     .click({ force: true });
 
-  // Step 6: Check the checkbox if not already checked
-  cy.get(env.poActivityCheckbox).then($checkbox => {
+  // Step 7: Check the checkbox if not already checked
+  cy.get(el.poActivityCheckbox).then($checkbox => {
     if (!$checkbox.prop('checked')) {
-      cy.get(env.poActivityCheckbox).check({ force: true });
+      cy.get(el.poActivityCheckbox).check({ force: true });
     }
   });
 
-  // Step 7: Enter "60" in the cost input field
-  cy.get(env.poCostInput, { timeout: 15000 })
+  // Step 8: Enter "60" in the cost input field
+  cy.get(el.poCostInput, { timeout: 15000 })
     .should('exist')
     .should('be.visible')
     .clear()
-    .type('60');
+    .type('60')
+    .type('{enter}');
 
-  // Step 8: Click the Save button
-  cy.get(env.poActivitySaveButton, { timeout: 15000 })
+  // Step 9: Click the Save button
+  cy.get(el.poActivitySaveButton, { timeout: 15000 })
     .should('exist')
     .should('be.visible')
     .click();
 
-  // Step 9: Verify success message appears
-  cy.get(env.poActivitySuccessToast, { timeout: 10000 }) 
+  // Step 10: Verify success message appears
+  cy.get(el.poActivitySuccessToast, { timeout: 10000 }) 
     .should('be.visible');
 
-  // Step 10: Wait for success message to disappear
-  cy.get(env.poActivitySuccessToast, { timeout: 10000 }) 
+  // Step 11: Wait for success message to disappear
+  cy.get(el.poActivitySuccessToast, { timeout: 10000 }) 
     .should('not.exist');
 
   cy.log("✅ PO activity successfully updated.");

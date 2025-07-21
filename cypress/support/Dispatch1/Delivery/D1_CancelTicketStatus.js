@@ -1,11 +1,12 @@
-//  Cypress & Environment
-const env = Cypress.env(); 
+// Cypress & Environment
+import { elements } from "../../../support/Elements/elements";
+const el = elements();
 
 export function cancelTicketStatus() {
   // Step 1: Ticket status should be 'Cancelled'
   cy.get('.primary > app-legacy-status-label', { timeout: 10000 })
     .should('be.visible')
-    .and('contain.text', 'Cancelled');
+    .and('contain.text', 'Canceled');
   cy.log('✅ Ticket status is Cancelled');
 
   cy.reload();
@@ -32,13 +33,13 @@ export function cancelTicketStatus() {
   cy.wait(5000);
 
   // Step 6: PO status should be 'Cancelled'
-  cy.get('[headers="table-header-0-2-3"] > .ng-star-inserted', { timeout: 60000 })
+  cy.get('[headers="table-header-0-2-2"] > .ng-star-inserted', { timeout: 60000 })
     .should('be.visible')
-    .and('contain.text', 'Cancelled');
-  cy.log('✅ PO status is Cancelled');
+    .and('contain.text', 'Canceled');
+  cy.log('✅ PO status is Canceled');
 
   // Step 7: Assigned Cost should be $0.00
-  cy.get('[headers="table-header-0-5-3"]', { timeout: 60000 })
+  cy.get('[headers="table-header-0-5-2"]', { timeout: 60000 })
     .should('be.visible')
     .and('contain.text', '0');
   cy.log('✅ Assigned Cost is $0.00');
@@ -68,14 +69,14 @@ export function cancelTicketStatus() {
     .click();
 
   // Step 12: Ensure the Tickets tab is fully loaded
-  cy.get(env.editTicket.TabHeader, { timeout: 60000 })
+  cy.get(el.editTicket.tabHeader, { timeout: 60000 })
     .should('contain', 'Tickets');
 
   cy.reload(); // Refresh the page to ensure all elements are loaded
 
   // Step 13: Get the search input field and clear if it's not empty
   cy.wait(5000);
-  cy.get(env.editTicket.SearchInput, { timeout: 60000 })
+  cy.get(el.editTicket.searchInput, { timeout: 60000 })
     .should('be.visible')
     .then(($input) => {
       if ($input.val().trim().length > 0) {
@@ -85,23 +86,23 @@ export function cancelTicketStatus() {
     .type('Cypress Test Ticket');
 
   // Step 14: Wait for search results to appear dynamically
-  cy.get(env.editTicket.Row, { timeout: 5000 }).should('have.length.greaterThan', 0);
+  cy.get(el.editTicket.row, { timeout: 5000 }).should('have.length.greaterThan', 0);
 
   // Step 15: Click on the first search result safely
   cy.intercept('GET', '**/tickets?*').as('fetchTickets');
   cy.wait('@fetchTickets');
 
-  cy.get(env.editTicket.Row)
+  cy.get(el.editTicket.row)
     .should('have.length.above', 0);
 
-  cy.get(env.editTicket.Row)
+  cy.get(el.editTicket.row)
     .should('have.length.greaterThan', 0)
     .first()
-    .find(env.editTicket.Link)
+    .find(el.editTicket.link)
     .should('be.visible');
 
   // Step 16: Status shows Cancelled
   cy.get(':nth-child(1) > [headers="table-header-0-4-1"] > .ng-star-inserted', { timeout: 5000 })
     .should('be.visible')
-    .and('contain.text', 'Cancelled');
+    .and('contain.text', 'Canceled');
 }
