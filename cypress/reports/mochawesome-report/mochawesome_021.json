@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-07-22T18:51:10.006Z",
+    "end": "2025-07-22T18:52:56.432Z",
+    "duration": 106426,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6583b3a9-2b33-486a-93d9-149303016d31",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Opportunities\\D1_Deals.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Opportunities\\D1_Deals.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2453b73b-e7b5-45f8-ae3f-3ddd8d1dbfc8",
+          "title": "Add Delete Deal",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add delete a Deal",
+              "fullTitle": "Add Delete Deal should add delete a Deal",
+              "timedOut": null,
+              "duration": 104398,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(1920, 1080);\n// Step 1: Perform login\n(0, _D1_LoginGroups.login)(env.email, env.password);\ncy.log('✅ Successfully logged in');\n// Wait until Task Dashboard loads\ncy.get(el.taskDashboardHeader, {\n  timeout: 60000\n}).should(\"be.visible\").and(\"contain\", \"Task Dashboard\");\n// Clean up any existing deals\n(0, _D1_DeleteDealGroup.deleteDeal)();\ncy.log('✅ Cleaned up existing Deals');\n// Step 2: Add new Deal\n(0, _D1_AddDealGroups.d1AddDeal)();\ncy.log('✅ Deal added successfully');\n// Step 3: Delete the Deal\n(0, _D1_DeleteDealGroup.deleteDeal)();\ncy.log('✅ Deal deleted successfully');\n// Step 4: Verify Deal deletion scripts here",
+              "err": {},
+              "uuid": "65d65db6-275f-482b-89e9-6821a52424a2",
+              "parentUUID": "2453b73b-e7b5-45f8-ae3f-3ddd8d1dbfc8",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "65d65db6-275f-482b-89e9-6821a52424a2"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 104398,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

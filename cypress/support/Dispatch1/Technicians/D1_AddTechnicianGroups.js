@@ -2,7 +2,7 @@
 import { elements } from "../../../support/Elements/elements.js";
 const el = elements();
 
-export function d1_addtechnician() {
+export function d1AddTechnician() {
   // Step 1: Visit technician profile
   cy.visit(el.techUrlProfile);
   cy.contains('h1, h2, h3', 'Technicians', { timeout: 10000 }).should('be.visible');

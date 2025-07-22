@@ -1,0 +1,186 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-07-22T18:34:51.879Z",
+    "end": "2025-07-22T18:34:55.131Z",
+    "duration": 3252,
+    "testsRegistered": 5,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 4,
+    "hasSkipped": true
+  },
+  "results": [
+    {
+      "uuid": "d17d0aaf-e122-4068-b076-25d008b62791",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Copilot\\AI_Search.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Copilot\\AI_Search.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f2512480-f586-49d1-b59a-028d35036145",
+          "title": "End-to-End Ticket & Location Search",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Search and open ticket FSDP-2706-236298",
+              "fullTitle": "End-to-End Ticket & Location Search Search and open ticket FSDP-2706-236298",
+              "timedOut": null,
+              "duration": 965,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.aiSearch(); // Open the AI Search panel\ncy.waitForPageLoad(); // Wait for AI Search UI to fully load\ncy.enterGeneralQuery('FSDP-2706-236298'); // Input ticket ID in general query field\ncy.clickSearchButton(); // Submit search request\ncy.waitForPageLoad(); // Wait for search results to load\ncy.clickTicket('FSDP-2706-236298'); // Click to open the ticket from results\ncy.waitForPageLoad(); // Wait for ticket details view to load\ncy.aiLogin2(); // Perform secondary login if required\ncy.waitForPageLoad(); // Confirm ticket details page is ready\n// Close window and switch back skipped due to Cypress single-tab limitation",
+              "err": {
+                "message": "ReferenceError: The following error originated from your application code, not from Cypress.\n\n  > require is not defined\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application\n\nBecause this error occurred during a `before all` hook we are skipping the remaining tests in the current suite: `End-to-End Ticket & Locatio...`",
+                "estack": "ReferenceError: The following error originated from your application code, not from Cypress.\n\n  > require is not defined\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application\n\nBecause this error occurred during a `before all` hook we are skipping the remaining tests in the current suite: `End-to-End Ticket & Locatio...`\n    at <unknown> (https://www.techselect.ai/scripts.js:11:16)",
+                "diff": null
+              },
+              "uuid": "88f9d138-d111-4153-89e3-3e4fa8d51187",
+              "parentUUID": "f2512480-f586-49d1-b59a-028d35036145",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Re-search and open ticket FSDP-2706-236192",
+              "fullTitle": "End-to-End Ticket & Location Search Re-search and open ticket FSDP-2706-236192",
+              "timedOut": null,
+              "duration": 0,
+              "state": "skipped",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.clearGeneralQuery(); // Clear previous ticket input\ncy.enterGeneralQuery('FSDP-2706-236192'); // Input second ticket ID\ncy.clickSearchButton(); // Perform new search\ncy.waitForPageLoad(); // Wait for new results to load\ncy.clickTicket('FSDP-2706-236192'); // Open the second ticket\ncy.waitForPageLoad(); // Wait for ticket detail page\ncy.verifyTextVisible('Heading: FSDP-2706-236298'); // Confirm correct ticket heading is shown\n// Window closing/switching skipped due to Cypress limitations",
+              "err": {},
+              "uuid": "58543d57-fb92-40f5-959e-b97717368215",
+              "parentUUID": "f2512480-f586-49d1-b59a-028d35036145",
+              "isHook": false,
+              "skipped": true
+            },
+            {
+              "title": "Search by street address and verify client site details",
+              "fullTitle": "End-to-End Ticket & Location Search Search by street address and verify client site details",
+              "timedOut": null,
+              "duration": 0,
+              "state": "skipped",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.searchByStreetAddress('10475 Crosspoint Blvd, Indianapolis, IN 46256, USA'); // Enter address and search\ncy.verifyTextVisible('Client Site: 10475 Crosspoint Boulevard'); // Validate client site appears in results\ncy.clickClientSite('10475 Crosspoint Boulevard'); // Click on client site link\ncy.waitForPageLoad(); // Wait for site details to load\ncy.verifyTextVisible('Test Client (USE FOR TESTING) (Channel) BC Synced'); // Verify client sync status is visible\n// No tab switching due to Cypress limitation",
+              "err": {},
+              "uuid": "6658d4d9-46e6-4f06-b4fd-30791fbe094f",
+              "parentUUID": "f2512480-f586-49d1-b59a-028d35036145",
+              "isHook": false,
+              "skipped": true
+            },
+            {
+              "title": "Search for city and confirm location info appears",
+              "fullTitle": "End-to-End Ticket & Location Search Search for city and confirm location info appears",
+              "timedOut": null,
+              "duration": 0,
+              "state": "skipped",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('[data-testid=\"street-address-input\"]').clear(); // Clear previous address input\ncy.get('[data-testid=\"street-address-input\"]').type('10475 Crosspoint Blvd, Indianapolis, IN 46256, USA'); // Re-enter address to trigger dropdown\ncy.waitForPageLoad(); // Wait for address suggestions to populate\ncy.pressArrowDownEnter(); // Select address from dropdown\ncy.searchByCity('Indianapolis'); // Input city name and search\ncy.waitForPageLoad(); // Wait for results to populate\ncy.verifyTextVisible('Searched From Location: Crosspoint Plaza One, 10475'); // Validate location context appears",
+              "err": {},
+              "uuid": "86c5b34a-c627-4b42-b1c0-f9866e031f93",
+              "parentUUID": "f2512480-f586-49d1-b59a-028d35036145",
+              "isHook": false,
+              "skipped": true
+            },
+            {
+              "title": "Show map results and close the map view",
+              "fullTitle": "End-to-End Ticket & Location Search Show map results and close the map view",
+              "timedOut": null,
+              "duration": 0,
+              "state": "skipped",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.clickShowMapAndClose(); // Open results on map and then close it\ncy.verifyTextVisible('Searched From Location: Crosspoint Plaza One, 10475'); // Confirm location still shown after closing map\ncy.waitForPageLoad(); // Ensure page is stable after map closure",
+              "err": {},
+              "uuid": "37f5ab08-fbee-450d-836c-518b31ac5b0e",
+              "parentUUID": "f2512480-f586-49d1-b59a-028d35036145",
+              "isHook": false,
+              "skipped": true
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "88f9d138-d111-4153-89e3-3e4fa8d51187"
+          ],
+          "pending": [],
+          "skipped": [
+            "58543d57-fb92-40f5-959e-b97717368215",
+            "6658d4d9-46e6-4f06-b4fd-30791fbe094f",
+            "86c5b34a-c627-4b42-b1c0-f9866e031f93",
+            "37f5ab08-fbee-450d-836c-518b31ac5b0e"
+          ],
+          "duration": 965,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

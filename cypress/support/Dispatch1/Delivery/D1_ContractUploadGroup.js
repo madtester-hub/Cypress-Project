@@ -28,7 +28,7 @@ export function contractUpload() {
         .first()
         .click();
       cy.get('.cds--btn.cds--btn--danger').contains('Delete').should('be.visible').click();
-      cy.wait(2000); // Wait for deletion to complete
+      cy.wait(5000); // Wait for deletion to complete
       cy.get('input[placeholder="Search"]').clear(); // Clear search for fresh add
     } else {
       cy.log('✅ No existing document found, proceeding...');

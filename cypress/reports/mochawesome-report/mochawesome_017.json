@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-07-22T18:45:55.999Z",
+    "end": "2025-07-22T18:47:17.939Z",
+    "duration": 81940,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "edd953de-6e39-40af-93d7-e90e87f3f041",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Delivery\\D1_Contract_Ticket_PO.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Delivery\\D1_Contract_Ticket_PO.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8e9ebacc-0ef8-4649-ad23-e08fa86333a0",
+          "title": "Contract_Ticket_PO Flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Performs Client PO and Ticket flow within Dispatch SOW Contract",
+              "fullTitle": "Contract_Ticket_PO Flow Performs Client PO and Ticket flow within Dispatch SOW Contract",
+              "timedOut": null,
+              "duration": 79509,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.log('🔍 Navigating to Dispatch SOW Contract');\n(0, _D1_ContractGroups.navigateContract)();\ncy.log('🎯 Hovering on D1 Logo and waiting for page load');\ncy.hoverD1Logo();\ncy.waitForPageLoad();\ncy.waitForSeconds(3); // Consider replacing with waitUntil conditionally\ncy.log('🧹 Deleting existing Client PO Number');\ncy.deleteClientPONumber();\ncy.log('📄 Re-navigating to contract and adding ticket');\n(0, _D1_ContractGroups.navigateContract)(); // Optional, only if needed again\n(0, _D1_AddTicketGroups.addTicket)();\ncy.log('✏️ Editing the created ticket');\n(0, _D1_EditTicketGroups.editTicket)();\ncy.log('🚫 Disabling Client PO Number');\ncy.disableClientPONumber();\ncy.waitForPageLoad();\ncy.log('📎 Hovering logo, clicking breadcrumb, refreshing page');\ncy.hoverD1Logo();\ncy.clickContractBreadcrumb();\ncy.refreshAndWait(); // Optional: Add `.should` or `.get` check for page element here\ncy.log('➕ Adding new Client PO Number');\ncy.addClientPONumber();\ncy.waitForPageLoad();\ncy.log('♻️ Editing ticket again to verify PO is reflected');\n(0, _D1_EditTicketGroups.editTicket)();\ncy.waitForPageLoad();\ncy.log('✅ Enabling PO');\ncy.enableClientPONumber();\ncy.log('🧹 Deleting staged ticket as cleanup');\ncy.deleteStagedTicket();",
+              "err": {},
+              "uuid": "8fb7b697-8f20-4fff-862c-5e00a1719f80",
+              "parentUUID": "8e9ebacc-0ef8-4649-ad23-e08fa86333a0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8fb7b697-8f20-4fff-862c-5e00a1719f80"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 79509,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

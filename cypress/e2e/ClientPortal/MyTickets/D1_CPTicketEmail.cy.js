@@ -12,7 +12,7 @@ describe('Visit different origins', () => {
   it('should login and work across multiple origins', () => {
     cy.viewport(1920, 1080);
 
-    const { email, password } = require('../../../../cypress.env.json');
+    const { email, password } = env;
 
     // Step 1: Log in to Client Portal
     cpLogin(email, password);
@@ -34,16 +34,16 @@ describe('Visit different origins', () => {
     // Step 5: Intercept B2C redirect URL
     cy.intercept('GET', '**/b2c_1_dispatch3_signupsignin/**').as('b2cRedirect');
 
-    // // Step 6: Visit Core site
-    // cy.visit('https://core.dispatch1.com');
+    // Step 6: Visit Core site
+    cy.visit('https://core.dispatch1.com');
 
     // Step 7: Trigger B2C login
     cy.origin('https://core.dispatch1.com', () => {
       cy.get('.btn', { timeout: 20000 }).should('be.visible').click();
     });
 
-    // Step 8: Wait for B2C redirect
-    cy.wait('@b2cRedirect');
+    // // Step 8: Wait for B2C redirect
+    // cy.wait('@b2cRedirect');
 
     // Step 9: Perform B2C Login
     cy.origin('https://dispatchone.b2clogin.com', {

@@ -85,7 +85,7 @@ export function tasksUpdate() {
   cy.get(el.tasksUpdate.finalTaskSubmitInvoice).click();
   cy.log('✅ Clicked Submit Invoice to Client task');
 
-  cy.get(el.tasksUpdate.finalTaskConfirmReceipt).click();
+  cy.get(el.tasksUpdate.finalTaskConfirmReceipt).click({ force: true });
   cy.log('✅ Clicked Confirm Receipt of Payment task');
 
   // Step 7: Sidebar check

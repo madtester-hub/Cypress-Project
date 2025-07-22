@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-07-22T18:56:23.968Z",
+    "end": "2025-07-22T18:57:45.933Z",
+    "duration": 81965,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9fd13701-5dcd-4378-8dc4-0889a5b62d5d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Vendors\\D1_Vendors.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Vendors\\D1_Vendors.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4b5e5507-b0f0-4035-82fb-7dd2227b996a",
+          "title": "Add, Edit, Delete Vendors",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add, edit, and delete a vendor",
+              "fullTitle": "Add, Edit, Delete Vendors should add, edit, and delete a vendor",
+              "timedOut": null,
+              "duration": 80054,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(1920, 1080);\n// Step 1: Perform login\n(0, _D1_LoginGroups.login)(env.email, env.password);\ncy.log('✅ Successfully logged in');\n// Wait until Task Dashboard loads\ncy.get(el.taskDashboardHeader, {\n  timeout: 60000\n}).should(\"be.visible\").and(\"contain\", \"Task Dashboard\");\n//clean up any existing vendors before starting the test\n(0, _D1_DeleteVendorGroups.d1DeleteVendor)();\ncy.log('✅ Cleaned up existing vendors');\n// Step 3: Add Vendor\n(0, _D1_AddVendorGroups.d1AddVendor)();\ncy.log('✅ Vendor added');\n// Step 4: Edit Vendor\n(0, _D1_EditVendorGroups.d1EditVendor)();\ncy.log('✅ Vendor edited');\n// // Step 5: Delete Vendor \n// d1_deletevendor(); // Make sure this function includes all necessary validations\n// cy.log('✅ Vendor deleted');",
+              "err": {},
+              "uuid": "cbadee61-2d5d-42b3-97a0-26a608581063",
+              "parentUUID": "4b5e5507-b0f0-4035-82fb-7dd2227b996a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "cbadee61-2d5d-42b3-97a0-26a608581063"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 80054,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}
