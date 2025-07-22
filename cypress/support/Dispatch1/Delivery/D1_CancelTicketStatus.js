@@ -59,9 +59,9 @@ export function cancelTicketStatus() {
     .should('be.visible')
     .invoke('text')
     .then(text => {
-      expect(text.trim()).to.equal('Cancelled - Non-Billable');
+      expect(text.trim()).to.equal('Canceled - Non-Billable');
     });
-  cy.log('✅ Ticket status is Cancelled - Non-Billable');
+  cy.log('✅ Ticket status is Canceled - Non-Billable');
 
   // Step 11: Click Tickets in Breadcrumb
   cy.get('fieldflow-breadcrumbs.ng-star-inserted > :nth-child(7) > .ng-star-inserted', { timeout: 60000 })

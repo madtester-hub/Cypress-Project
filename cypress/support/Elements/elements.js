@@ -200,7 +200,7 @@ return {
     vendorDeleteSuccessMessage: "div[aria-label='Deleted successfully']",
 
     clientSearchField: "input[placeholder='Search Name...']", 
-    clientTable: "tbody td a[class='ng-star-inserted']",
+    clientTable: "table[cdstable].cds--data-table", 
     editClientButton: "mat-icon",
     editClientPageHeader: "h1",
     clientNameField: "input[placeholder='Client Name']",
