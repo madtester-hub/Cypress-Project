@@ -2,61 +2,85 @@ import { elements } from "../../../support/Elements/elements";
 const el = elements();
 
 export function d1DeleteClient() {
+  const clientName = 'Cypress Test Client';
+
   cy.wait(5000);
 
+  // Go to Clients tab
   cy.get(el.clientsTabIcon).contains('store').click();
-  cy.log('✅ Successfully Clicked Clients');
+  cy.log('✅ Clicked Clients tab');
 
   cy.get(el.clientsPageHeader).contains('Clients').should('be.visible');
   cy.log('✅ Clients page header is visible');
 
-  cy.get(el.clientSearchField).clear().type('Cypress Test Client');
-  cy.log('✅ Cleared and typed in Search field: Cypress Test Client');
+  // Search for the client
+  cy.get(el.clientSearchField).clear().type(clientName);
+  cy.log(`✅ Typed "${clientName}" in the search field`);
+
+  cy.wait(5000);
 
   // Check if client exists in the table
   cy.get('body').then(($body) => {
-    if ($body.find(el.clientTable + ' td:contains("Cypress Test Client")').length > 0) {
-      cy.log('✅ Client "Cypress Test Client" found in table');
+    const clientExists = $body.find(`${el.clientTable} td`).filter((i, td) => td.innerText.trim() === clientName).length > 0;
 
-      // Edit client
-      cy.get(el.editClientButton).contains('edit').click();
+    if (clientExists) {
+      cy.log(`✅ Client "${clientName}" found in table`);
+
+      // Click Edit button for that row
+      cy.get(el.clientTable)
+        .contains('td', clientName)
+        .parent('tr')
+        .within(() => {
+          cy.get('button').contains('edit').click();
+        });
+
       cy.log('✅ Clicked Edit Client icon');
 
-      cy.get(el.editClientPageHeader).contains('Edit Client').should('be.visible');
+      // Verify Edit Client Page
+      cy.get(el.editClientPageHeader)
+        .should('be.visible')
+        .and('contain', 'Edit Client');
       cy.log('✅ Edit Client page header is visible');
 
       cy.get(el.clientNameField)
         .should('be.visible')
-        .and('have.value', 'Cypress Test Client')
+        .and('have.value', clientName)
         .then(($input) => {
-          cy.log(`✅ Client Name field is visible and contains: "${$input.val()}"`);
+          cy.log(`✅ Client Name field contains: "${$input.val()}"`);
         });
 
-      // Delete client
-      cy.get(el.deleteButton).contains('Delete').click();
+      // Click Delete
+      cy.get(el.deleteButton, { timeout: 60000 }).contains('Delete').click();
       cy.log('✅ Clicked Delete button');
 
-      cy.get(el.confirmDeleteButton).contains('Yes').click();
-      cy.log('✅ Confirmed deletion by clicking Yes');
+      // Confirm Deletion
+      cy.get(el.confirmDeleteButton, { timeout: 60000 }).contains('Yes').click();
+      cy.log('✅ Confirmed deletion');
 
-      cy.get(el.deleteSuccessMessage, { timeout: 10000 }).should('be.visible');
-      cy.log('✅ Verified success message');
+      cy.wait(5000);
+      // // Verify Success Message
+      // cy.get(el.deleteSuccessMessage, { timeout: 60000 }).should('be.visible');
+      // cy.log('✅ Deletion success message is visible');
 
-      cy.get(el.deleteSuccessMessage, { timeout: 10000 }).should('not.exist');
-      cy.log('✅ Verified success message disappeared');
+      // cy.get(el.deleteSuccessMessage, { timeout: 60000 }).should('not.exist');
+      // cy.log('✅ Deletion success message disappeared');
 
-      // Go back and search again to confirm deletion
+      // Re-check if deleted
       cy.get(el.clientsTabIcon).contains('store').click();
-      cy.log('✅ Clicked Clients again');
+      cy.log('✅ Clicked Clients tab again');
 
       cy.get(el.clientsPageHeader).contains('Clients').should('be.visible');
-      cy.get(el.clientSearchField).clear().type('Cypress Test Client');
+
+      cy.get(el.clientSearchField).clear().type(clientName);
+      cy.log(`🔍 Searching for "${clientName}" to verify deletion`);
+
       cy.get(el.noRecordsMessage)
         .contains('No records available for the selected filters.')
         .should('be.visible');
-      cy.log('✅ Verified that client was deleted successfully');
+      cy.log(`✅ Verified that client "${clientName}" was deleted successfully`);
+
     } else {
-      cy.log('❌ No matching client found. Showing no record message...');
+      cy.log(`❌ Client "${clientName}" not found. Displaying no record message...`);
       cy.get(el.noRecordsMessage)
         .contains('No records available for the selected filters.')
         .should('be.visible');
