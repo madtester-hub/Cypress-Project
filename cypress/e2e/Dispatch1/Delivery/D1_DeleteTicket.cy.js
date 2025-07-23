@@ -1,12 +1,15 @@
 import { elements } from "../../../support/Elements/elements";
 import { login } from "../../../support/Login/D1_LoginGroups";
-import { deleteTicketByName } from "../../../support/Dispatch1/Delivery/DeleteHelpers";
-
+import { deleteTicketByName } from "../../../support/Dispatch1/Delivery/D1_DeleteHelpers";
+import { resetStaged } from "../../../support/Dispatch1/Delivery/D1_ResetStagedGroup";
+import { editTicket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
+import { taskManagerPin } from "../../../support/Dispatch1/Delivery/D1_TaskManagerPinGroups";
+import { navigateContract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
 
 const el = elements();
 const env = Cypress.env();
 
-// Constants
+// ✅ Name of ticket to delete
 const testTicketName = 'Cypress Test Ticket';
 
 describe('Delete Staged Ticket', () => {
@@ -16,14 +19,31 @@ describe('Delete Staged Ticket', () => {
     cy.log('🔐 Logging in');
     login(env.email, env.password);
 
-    cy.log('✅ Successfully logged in, waiting for dashboard');
+    // Wait for dashboard to appear
     cy.get(el.taskDashboardHeader, { timeout: 60000 })
       .should('be.visible')
       .and('contain', 'Task Dashboard');
+    cy.log('✅ Successfully logged in');
 
-    cy.log(`🔍 Deleting ticket with name: ${testTicketName}`);
+        navigateContract();
+        cy.log('✅ Navigated to contract');
+
+    // Edit the test ticket
+    editTicket();
+    cy.log('✏️ Ticket opened for editing');
+
+    // Pin Task Manager
+    taskManagerPin();
+    cy.log('📌 Task Manager sidebar pinned');
+
+    // Reset status to staged
+    resetStaged();
+    cy.log('🔄 Task status reset');
+
+    // Delete the ticket
     deleteTicketByName(testTicketName);
+    cy.log(`🗑️ Deleted ticket: ${testTicketName}`);
 
-    cy.log('✅ Ticket deletion script completed');
+    cy.log('✅ Ticket deletion process completed');
   });
 });

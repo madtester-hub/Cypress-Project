@@ -143,9 +143,8 @@ export function addSchedule() {
   cy.get(el.updateScheduleSuccessMessage)
     .should('be.visible');
     
-
   // Step 25: Optional - ensure success message disappears
-  cy.get(el.scheduleSuccessMessage, { timeout: 10000 }).should('not.exist');
+   cy.get(el.updateScheduleSuccessMessage, { timeout: 10000 }).should('not.exist');
 
   cy.log("✅ Success message appeared and disappeared.");
 }
