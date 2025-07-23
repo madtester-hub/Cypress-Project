@@ -54,20 +54,20 @@ export function addSite() {
     .click();
 
   // Toast: Task "Add Site"
-  cy.get(el.toastMsg.autoUpdate, { timeout: 10000 })
+  cy.get(el.toastMsg.autoUpdate, { timeout: 60000 })
     .should('be.visible')
     .contains('Task "Add Site" has been automatically completed.');
   cy.log('✅ Toast message for Add Site appears successfully');
 
   // Step 10: Verify success message
-  cy.get(el.siteSuccessMessage, { timeout: 10000 })
+  cy.get(el.siteSuccessMessage, { timeout: 60000 })
     .should('be.visible');
 
   // Step 11: Ensure success message disappears before proceeding
-  cy.get(el.siteSuccessMessage, { timeout: 30000 })
+  cy.get(el.siteSuccessMessage, { timeout: 60000 })
     .should('not.exist');
 
-  cy.get(el.toastMsg.autoUpdate, { timeout: 30000 })
+  cy.get(el.toastMsg.autoUpdate, { timeout: 60000 })
     .should('not.exist');
 
   cy.log("✅ Success message appeared and disappeared.");

@@ -10,7 +10,7 @@ import { addActivity } from '../../../support/Dispatch1/Delivery/D1_AddActivityG
 import { addSchedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
 import { addSite } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
 import { addTicket } from '../../../support/Dispatch1/Delivery/D1_AddTicketGroups';
-import { addTicketBCSync } from '../../../support/Dispatch1/Delivery/D1_AddTicketBCSyncGroups';
+import { addTicketBcSync } from '../../../support/Dispatch1/Delivery/D1_AddTicketBCSyncGroups';
 import { editTicket } from '../../../support/Dispatch1/Delivery/D1_EditTicketGroups';
 import { login } from '../../../support/Login/D1_LoginGroups';
 import { navigateContract } from '../../../support/Dispatch1/Delivery/D1_ContractGroups';
@@ -48,7 +48,7 @@ describe('BC Sync Badge', () => {
     cy.log('✅ Ticket edited');
 
     // Step 5: Verify Ticket BC Sync badge
-    addTicketBCSync();
+    addTicketBcSync();
     cy.log('✅ Ticket BC Sync badge is visible');
 
     // Step 6: Add site

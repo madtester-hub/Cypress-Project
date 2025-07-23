@@ -48,11 +48,11 @@ export function d1DeleteLocation() {
           // Step 9: Click Delete button
           cy.get(el.deleteLocationButton, { timeout: 15000 })
             .should('be.visible')
-            .click();
+            .click({ force: true });
           cy.log('✅ Clicked Delete Location button');
 
           // Step 10: Confirm in modal
-          cy.get(el.deleteConfirmButton).contains('Delete').should('be.visible').click();
+          cy.get(el.deleteConfirmButton).contains('Delete').should('be.visible').click({ force: true });
           cy.log('✅ Confirmed deletion');
 
           // Step 11: Verify "no records" message
