@@ -5,7 +5,7 @@ const el = elements();
 const env = Cypress.env(); 
 
 // Feature Support Functions (alphabetically)
-import { activityBCSync } from '../../../support/Dispatch1/Delivery/D1_ActivityBCSyncGroups';
+import { activityBcSync } from '../../../support/Dispatch1/Delivery/D1_ActivityBCSyncGroups';
 import { addActivity } from '../../../support/Dispatch1/Delivery/D1_AddActivityGroups';
 import { addSchedule } from '../../../support/Dispatch1/Delivery/D1_AddScheduleGroups';
 import { addSite } from '../../../support/Dispatch1/Delivery/D1_AddSiteGroups';
@@ -18,7 +18,7 @@ import { poActivities } from '../../../support/Dispatch1/Delivery/D1_POActivitie
 import { poAssignTech } from '../../../support/Dispatch1/Delivery/D1_POAssignTechGroups';
 import { poDeliverables } from '../../../support/Dispatch1/Delivery/D1_PODeliverablesGroups';
 import { poScope } from '../../../support/Dispatch1/Delivery/D1_POScopeGroups';
-import { poDetailsBCSync } from '../../../support/Dispatch1/Delivery/D1_PODetailsBCSyncGroups';
+import { poDetailsBcSync } from '../../../support/Dispatch1/Delivery/D1_PODetailsBCSyncGroups';
 import { searchPageBCSync } from '../../../support/Dispatch1/Delivery/D1_SearchPageBCSyncGroups';
 
 // Test block
@@ -60,7 +60,7 @@ describe('BC Sync Badge', () => {
     cy.log('✅ Activity added');
 
     // Step 8: Verify Activity BC Sync badge
-    activityBCSync();
+    activityBcSync();
     cy.log('✅ Activity BC Sync badge is visible');
 
     // Step 9: Add schedule
@@ -109,7 +109,7 @@ describe('BC Sync Badge', () => {
     cy.log('✅ PO Assigned Technician');
 
     // Step 19: Verify PO Details BC Sync badge
-    poDetailsBCSync();
+    poDetailsBcSync();
     cy.log('✅ PO Details BC Sync badge is visible');
 
     // Step 20: Navigate to contract again
