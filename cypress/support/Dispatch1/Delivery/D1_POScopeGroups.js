@@ -38,8 +38,10 @@ export function poScope() {
 
   cy.log('✅ Schedule selected');
 
+  cy.wait(3000);
+
   // Step 7: Enter text in Required Tools field
-  cy.get(el.poScope.textEditor)
+  cy.get(el.poScope.textEditor, { timeout: 10000 })
     .each(($editor, index) => {
       cy.wrap($editor)
         .click()

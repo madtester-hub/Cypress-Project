@@ -27,6 +27,8 @@ export function d1AddVendorRates() {
   cy.contains('Add Vendor Rate Details', { timeout: 60000 }).should('be.visible').click();
   cy.log('✅ Add Vendor Rate Details modal opened successfully');
 
+cy.wait(5000);
+
   // Step 5: Select Country
   cy.get(el.vendorRates.countryDropdown, { timeout: 60000 })
     .should('be.visible')

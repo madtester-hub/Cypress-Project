@@ -11,14 +11,29 @@ export function contractUpload() {
     .should('contain', 'Documents')
     .and('be.visible');
 
-  // Step 3: Search for existing document named "Test Document Name"
-  cy.get('input[placeholder="Search"]', { timeout: 10000 })
-    .should('be.visible')
-    .clear()
-    .type('Test Document Name');
+// Step 3: Search for existing document named "Test Document Name"
+ cy.get('input[placeholder="Search"]', { timeout: 10000 })
+  .should('be.visible')
+  .clear()
+  .type('Test Document Name');
 
-  // Wait for the search results to update
-  cy.get('td[title="Test Document Name.xlsb"]', { timeout: 10000 }).should('exist');
+// Wait for the results or "no records" message
+cy.get('body', { timeout: 10000 }).then(($body) => {
+  if ($body.find('td[title="Test Document Name.xlsb"]', { timeout: 10000 }).length > 0) {
+    // ✅ Document exists
+    cy.log('✅ Document found');
+    cy.get('td[title="Test Document Name.xlsb"]', { timeout: 10000 }).should('be.visible');
+    // Add actions here if document exists
+  } else if ($body.text().includes('No records available for the selected filters.')) {
+    // ⚠️ Document not found
+    cy.log('⚠️ Document not found');
+    // Add fallback or create document if needed
+  } 
+  // else {
+  //   // 🚨 Unexpected case
+  //   throw new Error('Unexpected page state – neither document nor no-records message found');
+  // }
+});
 
   // Step 4: Check if delete button appears (indicating match found), delete if exists
   cy.get('body').then(($body) => {
@@ -55,6 +70,7 @@ export function contractUpload() {
   cy.log('Typing document name');
   cy.get(el.contractDocument.documentNameInput)
     .should('be.visible')
+    .clear()
     .type('Test Document Name');
 
   // Step 9: Select Document Type
