@@ -56,6 +56,7 @@ function checkDeleteIconAndProceed(retries) {
       } else if (retries > 1) {
         cy.wait(1000).then(() => checkDeleteIconAndProceed(retries - 1));
       } 
+      cy.wait(5000);
     });
 }
 
