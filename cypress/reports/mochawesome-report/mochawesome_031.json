@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-07-22T20:01:53.963Z",
+    "end": "2025-07-22T20:02:32.095Z",
+    "duration": 38132,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "665f4927-dd63-4401-9de5-7bf7450a2ded",
+      "title": "",
+      "fullFile": "cypress\\e2e\\ClientPortal\\MyTickets\\CP_TicketBulkUpload.cy.js",
+      "file": "cypress\\e2e\\ClientPortal\\MyTickets\\CP_TicketBulkUpload.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "09142b04-6310-470a-a5c2-fa85ddc6ca16",
+          "title": "Client Portal - Add location",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should successfully add a new location through the Client Portal",
+              "fullTitle": "Client Portal - Add location should successfully add a new location through the Client Portal",
+              "timedOut": null,
+              "duration": 35883,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(1920, 1080);\n// Step 1: Log in to the Client Portal\n(0, _CP_LoginGroups.cpLogin)(env.email, env.password);\ncy.log('✅ Successfully logged in');\n// Step 2: Wait for the dashboard to load\ncy.get(el.clientPortal.dashboard, {\n  timeout: 50000\n}).should('be.visible');\ncy.log('✅ Dashboard is visible');\n// Step 3: Bulk upload ticket\n(0, _CP_TicketBulkUploadGroups.cpTicketBulkUpload)();\ncy.log('✅ Ticket bulk upload completed successfully');",
+              "err": {},
+              "uuid": "cc9af50c-e623-4848-974e-064b8da4ba51",
+              "parentUUID": "09142b04-6310-470a-a5c2-fa85ddc6ca16",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "cc9af50c-e623-4848-974e-064b8da4ba51"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 35883,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

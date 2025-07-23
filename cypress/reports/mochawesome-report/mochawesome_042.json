@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-07-22T20:16:31.543Z",
+    "end": "2025-07-22T20:17:07.461Z",
+    "duration": 35918,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "41f50acf-b298-4dc3-a40d-15a353fe5bc3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Delivery\\D1_ContractDocument.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Delivery\\D1_ContractDocument.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0c623432-3c2e-4e24-ab48-f1d02e4cf40b",
+          "title": "Contract Document Upload",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should upload a document in Contract",
+              "fullTitle": "Contract Document Upload should upload a document in Contract",
+              "timedOut": null,
+              "duration": 33524,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(1920, 1080);\n// Step 1: Perform login\n(0, _D1_LoginGroups.login)(env.email, env.password);\ncy.log('✅ Successfully logged in');\n// Wait until Task Dashboard loads\ncy.get(el.taskDashboardHeader, {\n  timeout: 60000\n}).should(\"be.visible\").and(\"contain\", \"Task Dashboard\");\n// Step 3: Click on the \"Documents\" tab and upload\n(0, _D1_ContractUploadGroup.contractUpload)();\ncy.log('✅ Contract document uploaded');",
+              "err": {},
+              "uuid": "abdf1ae0-94ca-4e35-9b15-d899fc7075af",
+              "parentUUID": "0c623432-3c2e-4e24-ab48-f1d02e4cf40b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "abdf1ae0-94ca-4e35-9b15-d899fc7075af"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 33524,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

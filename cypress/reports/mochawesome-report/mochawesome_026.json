@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-07-22T19:56:44.986Z",
+    "end": "2025-07-22T19:57:42.359Z",
+    "duration": 57373,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0cc0bcfe-2fcd-489c-85fb-d87809f6e102",
+      "title": "",
+      "fullFile": "cypress\\e2e\\ClientPortal\\Locations\\CP_ClientLocation.cy.js",
+      "file": "cypress\\e2e\\ClientPortal\\Locations\\CP_ClientLocation.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "538da747-cc58-4cd6-89c6-15880613c8b6",
+          "title": "Client Portal - Add location",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should successfully add a new location through the Client Portal",
+              "fullTitle": "Client Portal - Add location should successfully add a new location through the Client Portal",
+              "timedOut": null,
+              "duration": 55094,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(1920, 1080);\n// Step 1: Log in to the Client Portal\n(0, _CP_LoginGroups.cpLogin)(env.email, env.password);\ncy.log('✅ Successfully logged in');\n// Step 2: Wait for the dashboard to load\ncy.get(el.clientPortal.dashboard, {\n  timeout: 50000\n}).should('be.visible');\ncy.log('✅ Dashboard is visible');\n//clean up any existing locations\n(0, _CP_DeleteClientLocationGroups.cpDeleteLocation)();\ncy.log('✅ Existing locations cleaned up');\n// Step 3: Add a new location\n(0, _CP_AddClientLocationGroups.cpAddClientLocation)();\ncy.log('✅ Location added via Locations tab');\n//clean up any existing locations\n(0, _CP_DeleteClientLocationGroups.cpDeleteLocation)();\ncy.log('✅ Existing locations cleaned up');\n// // Step 4: Edit and delete location\n// cpEditDeleteLocation();\n// cy.log('✅ Location edited and deleted successfully');",
+              "err": {},
+              "uuid": "99c098af-c254-47fd-91f9-d577784e5da6",
+              "parentUUID": "538da747-cc58-4cd6-89c6-15880613c8b6",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "99c098af-c254-47fd-91f9-d577784e5da6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 55094,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

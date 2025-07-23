@@ -84,13 +84,15 @@ export function tasksUpdate() {
 
   cy.get(el.tasksUpdate.finalTaskSubmitInvoice).click();
   cy.log('✅ Clicked Submit Invoice to Client task');
+   cy.wait(3000);
 
   cy.get(el.tasksUpdate.finalTaskConfirmReceipt).click({ force: true });
   cy.log('✅ Clicked Confirm Receipt of Payment task');
+  cy.wait(5000);
 
   // Step 7: Sidebar check
   cy.reload();
-  cy.wait(5000);
+  cy.wait(10000);
   cy.log('🔄 Page reloaded');
 
   // Step 8: Wait until Ticket status is visible

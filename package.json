@@ -2,13 +2,14 @@
   "name": "cypressproject-1",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
+  "description": "",
   "author": "",
   "license": "ISC",
-  "description": "",
+  "keywords": [],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cy:chrome": "cypress run --browser chrome"
+  },
   "dependencies": {
     "cypressproject-1": "file:",
     "dayjs": "^1.11.13"

@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-07-22T20:18:50.978Z",
+    "end": "2025-07-22T20:19:22.152Z",
+    "duration": 31174,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "739cd3cc-e63e-4519-996b-e978913d58ab",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Delivery\\D1_DeleteTicket.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Delivery\\D1_DeleteTicket.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "158bd8ed-7100-41fd-847f-0d04352cd30c",
+          "title": "Delete Staged Ticket",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should delete a staged ticket successfully",
+              "fullTitle": "Delete Staged Ticket should delete a staged ticket successfully",
+              "timedOut": null,
+              "duration": 29041,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(1920, 1080);\ncy.log('🔐 Logging in');\n(0, _D1_LoginGroups.login)(env.email, env.password);\ncy.log('✅ Successfully logged in, waiting for dashboard');\ncy.get(el.taskDashboardHeader, {\n  timeout: 60000\n}).should('be.visible').and('contain', 'Task Dashboard');\ncy.log(`🔍 Deleting ticket with name: ${testTicketName}`);\n(0, _DeleteHelpers.deleteTicketByName)(testTicketName);\ncy.log('✅ Ticket deletion script completed');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `tbody tr:nth-child(1) td:nth-child(14) fieldflow-icon-button button`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `tbody tr:nth-child(1) td:nth-child(14) fieldflow-icon-button button`, but never found it.\n    at checkDeleteIconAndProceed (webpack://cypressproject-1/./cypress/support/Dispatch1/Delivery/DeleteHelpers.js:36:5)\n    at deleteTicketByName (webpack://cypressproject-1/./cypress/support/Dispatch1/Delivery/DeleteHelpers.js:30:2)\n    at Context.eval (webpack://cypressproject-1/./cypress/e2e/Dispatch1/Delivery/D1_DeleteTicket.cy.js:25:23)",
+                "diff": null
+              },
+              "uuid": "e3f0fc75-c0f5-49f2-a8a4-d7b87fc82a39",
+              "parentUUID": "158bd8ed-7100-41fd-847f-0d04352cd30c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "e3f0fc75-c0f5-49f2-a8a4-d7b87fc82a39"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 29041,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

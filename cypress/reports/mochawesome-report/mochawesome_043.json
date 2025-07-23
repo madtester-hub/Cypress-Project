@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-07-22T20:17:17.376Z",
+    "end": "2025-07-22T20:18:40.950Z",
+    "duration": 83574,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "1093d8bb-1cb5-413f-aea1-e16a1c0a70f3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\Dispatch1\\Delivery\\D1_Contract_Ticket_PO.cy.js",
+      "file": "cypress\\e2e\\Dispatch1\\Delivery\\D1_Contract_Ticket_PO.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "439d7b32-5684-4d76-8d55-d51259dfefae",
+          "title": "Contract_Ticket_PO Flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Performs Client PO and Ticket flow within Dispatch SOW Contract",
+              "fullTitle": "Contract_Ticket_PO Flow Performs Client PO and Ticket flow within Dispatch SOW Contract",
+              "timedOut": null,
+              "duration": 81546,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.log('🔍 Navigating to Dispatch SOW Contract');\n(0, _D1_ContractGroups.navigateContract)();\ncy.log('🎯 Hovering on D1 Logo and waiting for page load');\ncy.hoverD1Logo();\ncy.waitForPageLoad();\ncy.waitForSeconds(3); // Consider replacing with waitUntil conditionally\ncy.log('🧹 Deleting existing Client PO Number');\ncy.deleteClientPONumber();\ncy.log('📄 Re-navigating to contract and adding ticket');\n(0, _D1_ContractGroups.navigateContract)(); // Optional, only if needed again\n(0, _D1_AddTicketGroups.addTicket)();\ncy.log('✏️ Editing the created ticket');\n(0, _D1_EditTicketGroups.editTicket)();\ncy.log('🚫 Disabling Client PO Number');\ncy.disableClientPONumber();\ncy.waitForPageLoad();\ncy.log('📎 Hovering logo, clicking breadcrumb, refreshing page');\ncy.hoverD1Logo();\ncy.clickContractBreadcrumb();\ncy.refreshAndWait(); // Optional: Add `.should` or `.get` check for page element here\ncy.log('➕ Adding new Client PO Number');\ncy.addClientPONumber();\ncy.waitForPageLoad();\ncy.log('♻️ Editing ticket again to verify PO is reflected');\n(0, _D1_EditTicketGroups.editTicket)();\ncy.waitForPageLoad();\ncy.log('✅ Enabling PO');\ncy.enableClientPONumber();\ncy.log('🧹 Deleting staged ticket as cleanup');\ncy.deleteStagedTicket();",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 60000ms: Expected to find element: `div.header-wrapper h1`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 60000ms: Expected to find element: `div.header-wrapper h1`, but never found it.\n    at navigateContract (webpack://cypressproject-1/./cypress/support/Dispatch1/Delivery/D1_ContractGroups.js:11:5)\n    at Context.eval (webpack://cypressproject-1/./cypress/e2e/Dispatch1/Delivery/D1_Contract_Ticket_PO.cy.js:37:21)",
+                "diff": null
+              },
+              "uuid": "df5b56b9-7b0f-45b9-b318-704980345a44",
+              "parentUUID": "439d7b32-5684-4d76-8d55-d51259dfefae",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "df5b56b9-7b0f-45b9-b318-704980345a44"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 81546,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome-report",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}
