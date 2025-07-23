@@ -35,7 +35,7 @@ describe('Ticket lifecycle: Add, update, assign, review, and cleanup', () => {
     cy.viewport(1920, 1080);
 
     // Generate unique ticket name
-    testTicketName = `Cypress Test Ticket ${Date.now()}`;
+    testTicketName = `Cypress Test Ticket`;
     Cypress.env('ticketName', testTicketName);
 
     cy.log('🔐 Logging in');

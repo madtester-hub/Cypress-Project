@@ -17,6 +17,8 @@ export function contractUpload() {
   .clear()
   .type('Test Document Name');
 
+  cy.wait(5000);
+
 // Wait for the results or "no records" message
 cy.get('body', { timeout: 10000 }).then(($body) => {
   if ($body.find('td[title="Test Document Name.xlsb"]', { timeout: 10000 }).length > 0) {
