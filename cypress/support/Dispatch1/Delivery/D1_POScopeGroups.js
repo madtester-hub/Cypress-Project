@@ -34,7 +34,12 @@ export function poScope() {
 
   // Step 6: Select the first available option dynamically
   cy.get(el.poScope.scheduleDropdown)
-    .select(1, { force: true });
+    .select(1, { force: true })
+    .blur()
+  .then(($dropdown) => {
+    // Manually trigger change event to ensure framework detects it
+    $dropdown[0].dispatchEvent(new Event('change', { bubbles: true }));
+  });
 
   cy.log('✅ Schedule selected');
 
@@ -46,8 +51,14 @@ export function poScope() {
       cy.wrap($editor)
         .click()
         .clear()
-        .type(`Cypress Automation Activity ${index + 1}`, { force: true });
-    });
+        .type(`Cypress Automation Activity ${index + 1}`, { force: true })
+     .blur() // important for triggering validation
+      .then(($el) => {
+        // Dispatch input/change events manually
+        $el[0].dispatchEvent(new Event('input', { bubbles: true }));
+        $el[0].dispatchEvent(new Event('change', { bubbles: true }));
+      });
+  });
 
   cy.log('✅ All text fields updated');
 

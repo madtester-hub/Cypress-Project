@@ -2,7 +2,7 @@
 import { elements } from "../../../support/Elements/elements";
 const el = elements(); 
 
-export function poDetailsBCSync() {
+export function poDetailsBcSync() {
   // Wait for the page to load partially synced PO badge
   cy.wait(5000);
 
