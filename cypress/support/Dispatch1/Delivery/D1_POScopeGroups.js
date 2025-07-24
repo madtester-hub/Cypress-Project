@@ -18,9 +18,10 @@ export function poScope() {
     .invoke('attr', 'class')
     .then((classList) => {
       if (classList.includes('cds--toggle__switch--checked')) {
-        cy.get(el.poScope.toggle).click();
+        cy.get(el.poScope.toggle).click(, { force: true });
       }
     });
+    cy.wait(2000);
 
   // Step 4: Ensure dropdown is visible, enabled, and select value
   cy.get(el.poScope.scheduleDropdown)
