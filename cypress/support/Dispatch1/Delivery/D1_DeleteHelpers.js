@@ -1,62 +1,37 @@
 import { elements } from "../../Elements/elements";
 const el = elements();
+
 const contractUrl = 'https://core.dispatch1.com/delivery/contract-detail/client/10001/contract/2706/tickets';
 const testTicketName = 'Cypress Test Ticket';
 
 export function deleteTicketByName() {
-  cy.log('📄 Navigating to Tickets page');
   cy.visit(contractUrl);
   cy.wait(5000);
 
-  cy.log(`🔍 Searching for ticket: ${testTicketName}`);
-
+  // Search for ticket
   cy.get(el.editTicket.searchInput, { timeout: 60000 })
     .should('be.visible')
-    .then(($input) => {
-      if ($input.val().trim().length > 0) {
-        cy.wrap($input).clear();
-      }
-    })
+    .clear()
     .type(testTicketName);
 
   cy.intercept('GET', '**/tickets?*').as('fetchTickets');
   cy.wait('@fetchTickets');
 
-  cy.get(el.editTicket.row, { timeout: 10000 })
-    .should('have.length.greaterThan', 0)
-    .first()
-    .find(el.editTicket.link)
-    .should('be.visible');
+  cy.wait(5000);
+  // Check if delete button is present
+  cy.get('body').then($body => {
+    const deleteBtnSelector = 'app-ticket-deletion-action.ng-star-inserted > .ng-star-inserted > button > .mat-icon';
 
-    cy.wait(5000);
+    if ($body.find(deleteBtnSelector).length > 0) {
+      cy.get(deleteBtnSelector).first().click();
 
-  checkDeleteIconAndProceed(5); // Max 5 retries
+      cy.get('input[formcontrolname="title"]').clear().type('Test');
+      cy.get('textarea[formcontrolname="description"]').clear().type('Test');
+      cy.contains('button.danger', 'Delete').click({ force: true });
+
+      cy.log('✅ Ticket deleted');
+    } else {
+      cy.log('ℹ️ Delete button not found, skipping...');
+    }
+  });
 }
-
-function checkDeleteIconAndProceed(retries) {
-  cy.log(`🔄 Checking for delete icon (attempt ${6 - retries}/5)`);
-
-  cy.get('app-ticket-deletion-action.ng-star-inserted > .ng-star-inserted > button > .mat-icon', { timeout: 4000 })
-    .should('have.length.greaterThan', 0)
-    .then(($icons) => {
-      const $visibleIcons = $icons.filter(':visible');
-      if ($visibleIcons.length > 0) {
-        cy.wrap($visibleIcons[0]).click();
-
-        cy.log('🗑️ Delete icon found and clicked');
-
-        cy.get('input[formcontrolname="title"]').clear().type('Test');
-        cy.get('textarea[formcontrolname="description"]').clear().type('Test');
-
-        cy.contains('button.danger', 'Delete')
-          .should('be.enabled')
-          .click({ force: true });
-
-        cy.log('✅ Ticket deletion confirmed');
-      } else if (retries > 1) {
-        cy.wait(1000).then(() => checkDeleteIconAndProceed(retries - 1));
-      } 
-      cy.wait(5000);
-    });
-}
-

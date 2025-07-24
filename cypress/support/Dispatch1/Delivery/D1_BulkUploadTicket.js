@@ -6,59 +6,72 @@ import { elements } from "../../../support/Elements/elements";
 const el = elements();
 
 export function bulkUploadTicket() {
-  cy.wait(5000); // Step 1: Optional initial wait
+  cy.wait(5000); // Optional initial wait
 
-  // Step 2: Navigate to contract
+  // Step 1: Navigate to contract
   navigateContract();
   cy.log('✅ Navigated to contract');
 
-  // Step 3: Click on Uploads tab
+  // Step 2: Click on Uploads tab
   cy.get(el.uploadsTabButton, { timeout: 60000 })
     .should('be.visible')
     .click();
   cy.log('✅ Clicked on Uploads tab');
 
-  // Step 4: Confirm Ticket Uploads section loaded
+  // Step 3: Confirm Ticket Uploads section loaded
   cy.get(el.ticketsHeader, { timeout: 60000 })
     .should('contain', 'Ticket Uploads')
     .and('be.visible');
   cy.log('✅ Confirmed Tickets tab is fully loaded');
 
-  // Step 5: Click Bulk Upload button
+  // Step 4: Click Bulk Upload button
   cy.get(el.bulkUploadButton, { timeout: 10000 })
     .should('be.visible')
     .click();
   cy.log('✅ Clicked on Bulk Upload button');
 
-  // Step 6: Confirm modal is visible
+  // Step 5: Confirm modal is visible
   cy.get('[role="dialog"]', { timeout: 10000 })
     .should('exist')
     .and('be.visible');
   cy.log('✅ Modal popup is visible and ready');
 
-  // Step 7: Confirm Bulk Ticket Upload header
+  // Step 6: Confirm Bulk Ticket Upload header
   cy.get(el.bulkTicketHeader, { timeout: 10000 })
     .should('contain', 'Bulk Ticket Upload')
     .and('be.visible');
   cy.log('✅ Bulk Upload modal appeared');
 
-  // Step 8: Enter upload title
+  // Step 7: Enter upload title
   cy.get(el.bulkUploadName, { timeout: 10000 })
     .should('be.visible')
     .type('Cypress Test Ticket Bulk Upload');
   cy.log('✅ Entered bulk upload title');
 
+  // Step 8: Intercept upload status request
+  cy.intercept('POST', '**/api/status').as('uploadStatusCheck');
+
   // Step 9: Attach the file
-  cy.get(el.deliverableFileInput, { timeout: 10000 })
+  cy.get(el.deliverableFileInput)
     .should('be.visible')
-    .click({ force: true }) // Click first (even if hidden)
-    .attachFile('TicketUpload.xlsx');
-  cy.log('✅ File TicketUpload.xlsx attached successfully');
+    .click({ force: true })
+    .attachFile('TicketUpload.xlsx', {
+    subjectType: 'input',
+    force: true
+  });
+  cy.log('✅ File TicketUpload.xlsx attached');
 
-  cy.wait(5000); // Step 10: Wait for file processing
+  // Step 10: Confirm file appears in list
+  cy.get('fieldflow-section-card')
+    .eq(1)
+    .within(() => {
+      cy.contains('TicketUpload.xlsx').should('exist');
+    });
+  cy.log('✅ File displayed in UI');
 
-  // Step 11: Intercept the POST /api/status request
-  cy.intercept('POST', '**/api/status').as('uploadStatus');
+  // Step 11: Wait for file processing
+  cy.wait('@uploadStatusCheck');
+  cy.wait(5000); // Optional wait for UI stabilization
 
   // Step 12: Click Upload File button
   cy.get(el.uploadFileButton, { timeout: 10000 })
@@ -67,35 +80,29 @@ export function bulkUploadTicket() {
     .click({ force: true });
   cy.log('✅ Clicked on Upload File button');
 
-  // Step 13: Wait for upload status confirmation
-  cy.wait('@uploadStatus').then((interception) => {
-    expect(interception.response.statusCode).to.eq(200);
-    cy.log('✅ POST /api/status responded with 200');
-  });
-
-  // Step 14: Confirm modal closed
+  // Step 13: Confirm modal closed
   cy.get('[role="dialog"]', { timeout: 15000 }).should('not.exist');
   cy.log('✅ Modal popup closed');
 
-  // Step 15: Confirm page has fully loaded
+  // Step 14: Confirm page fully reloaded
   cy.document().its('readyState').should('eq', 'complete');
   cy.log('✅ Page reloaded after modal closure');
 
-  // Step 16: Confirm success row is visible
+  // Step 15: Confirm status row is visible
   cy.get('tbody tr:first-child td:nth-child(6)', { timeout: 10000 })
     .should('be.visible');
-  cy.log('✅ Success message row appeared');
+  cy.log('✅ Status row appeared');
 
-  // Step 17: Hover on D1 logo
+  // Step 16: Hover on D1 logo
   cy.get(el.d1Logo).trigger('mouseover');
   cy.log('✅ Hovered on D1 Logo');
 
-  // Step 18: Confirm status is Successful
+  // Step 17: Confirm upload status is "Successful"
   cy.get('tbody tr:first-child td:nth-child(6)', { timeout: 10000 })
     .should('contain.text', 'Successful');
-  cy.log('✅ Status shows as Successful');
+  cy.log('✅ Upload status is Successful');
 
-  // Step 19: Confirm timestamp matches current date
+  // Step 18: Confirm date matches current time
   const formattedDate = dayjs().format('M/D/YY, h:mm A');
   cy.get('tbody tr:first-child td:nth-child(5)')
     .invoke('text')

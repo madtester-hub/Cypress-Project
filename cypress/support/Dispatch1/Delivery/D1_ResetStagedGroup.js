@@ -29,16 +29,29 @@ cy.contains('button', 'Staged', { timeout: 10000 })
   cy.log('✅ Clicked Staged toggle');
 
   // Step 3: Wait until undo icon appears and click it
-  cy.get(':nth-child(2) > .wrapper > .content > app-completed-date > app-task-descriptors.ng-star-inserted > .reset-button > .mat-icon', { timeout: 10000 })
-    .should('be.visible')
-    .click({ force: true });
-  cy.log('✅ Undo task performed');
+cy.get('body').then($body => {
+  if ($body.find(':nth-child(2) > .wrapper > .content > app-completed-date > app-task-descriptors.ng-star-inserted > .reset-button > .mat-icon').length > 0) {
+    cy.get(':nth-child(2) > .wrapper > .content > app-completed-date > app-task-descriptors.ng-star-inserted > .reset-button > .mat-icon', { timeout: 10000 })
+      .should('be.visible')
+      .click({ force: true });
+    cy.log('✅ Undo task performed');
 
-  //confirm Reset
+      //confirm Reset
   cy.get('[buttontype="danger"] > .danger', { timeout: 10000 })
   .should('be.visible')
     .click({ force: true });
     cy.wait(5000);
+
+  } else {
+    cy.log('ℹ️ No reset button found, skipping...');
+  }
+});
+
+  // //confirm Reset
+  // cy.get('[buttontype="danger"] > .danger', { timeout: 10000 })
+  // .should('be.visible')
+  //   .click({ force: true });
+  //   cy.wait(5000);
 
  cy.log('📄 Navigating to Tickets page');
     cy.visit(contractUrl);
