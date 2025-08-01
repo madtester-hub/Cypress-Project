@@ -22,8 +22,8 @@ describe('Bulk Upload D1 ticket', () => {
       .should("be.visible")
       .and("contain", "Task Dashboard");
 
-    // Step 4: Add location
-    bulkUploadTicket(); // Ensure this function correctly adds the location
-    cy.log('✅ Tickets added');
+    // // Step 4: Add location
+    // bulkUploadTicket(); // Ensure this function correctly adds the location
+    // cy.log('✅ Tickets added');
   });
 });

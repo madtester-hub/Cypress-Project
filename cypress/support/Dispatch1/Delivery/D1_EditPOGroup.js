@@ -3,6 +3,8 @@ import { elements } from "../../../support/Elements/elements";
 const el = elements();
 
 export function editPo() {
+  let savedPONumber = ''; // Declare variable to store PO number
+
   // Step 1: Click on the Buy tab
   cy.wait(3000); // Wait for the page to load
 
@@ -15,6 +17,15 @@ export function editPo() {
   cy.contains(el.stagedLabel, 'Staged', { timeout: 10000 })
     .should('be.visible');
 
+  // ✅ Save PO number before editing
+  cy.get('[headers="table-header-0-1-9"] > .buy-po-number')
+    .should('be.visible')
+    .invoke('text')
+    .then((text) => {
+      savedPONumber = text.trim();
+      cy.log('💾 Saved PO Number:', savedPONumber);
+    });
+
   // Step 3: Click the first available Edit PO button
   cy.get(el.editPoIcon)
     .contains('edit')
@@ -26,8 +37,10 @@ export function editPo() {
     .should('exist')
     .and('be.visible');
 
-  // Step 5: Verify the modal header contains 'Edit PO/WO'
-  cy.get(el.modalHeaderPo)
-    .should('be.visible')
-    .and('contain', 'Edit PO/WO');
+  // Step 5: Verify the modal header contains 'Edit PO/WO' and saved PO number
+  cy.then(() => {
+    cy.get(el.modalHeaderPo)
+      .should('be.visible')
+      .and('contain', `Edit PO/WO ${savedPONumber}`);
+  });
 }
