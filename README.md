@@ -1,19 +1,70 @@
-**Cypress Automation Framework | Dispatch1 and Client Portal**
-This repository contains automation frameworks for the Dispatch1 and Client Portal platforms.
+# Cypress Automation Framework | Dispatch1 & Client Portal
 
-**Applications Tested**
+[![Cypress Tests](https://img.shields.io/badge/Tests-Cypress-blue)](https://www.cypress.io/) 
+[![Mochawesome Report](https://img.shields.io/badge/Report-Mochawesome-orange)](https://www.npmjs.com/package/mochawesome) 
+[![Node.js](https://img.shields.io/badge/Node.js-18.x-green)](https://nodejs.org/)
 
-  **Dispatch1**: A management platform for clients, vendors, and technicians.
+This repository contains the **Cypress automation framework** for **Dispatch1** and **Client Portal**, providing **modular, maintainable, and reliable UI regression tests**.
 
-  **Client Portal**: A web application for data management and reporting.
+---
 
-**How it was built**
-The framework was designed to be easy to maintain and scale. It uses the following structure to keep the code clean:
+## 📁 Folder Overview
 
-**Page Object Model (POM)**: All elements and variables are kept in separate files so they are easy to update in one place if the UI changes.
+- **`e2e/`** – Contains the **master test scripts** for each platform and module:  
+  - **Client Portal** – Login, Tickets, Locations  
+  - **Dispatch1** – Clients, Delivery, Opportunities, Settings, Technicians, Vendors  
 
-**Modular Scripts**: Separate sub scripts are created for each module to keep the logic organized.
+- **`support/`** – Contains **helper and reusable scripts** organized by module:  
+  - Functions for creating, editing, and deleting clients, locations, tickets, vendors, and teams  
+  - Login and authentication utilities  
+  - Copilot automation helpers for AI-assisted tasks  
 
-**Reusable Components**: A main script imports sub scripts which makes the tests much faster to build and easier for others to read.
+- **`Elements/`** – UI locators for **Page Object Model (POM)**, making maintenance easier.  
+- **`fixtures/`** – Sample data and attachments for tests.  
+- **`reports/`** – Mochawesome reports, screenshots, and video recordings for debugging.
 
-**UI Regression**: The main goal is to ensure that core workflows and features work perfectly after every update.
+---
+
+## 🖥️ Applications Tested
+
+1. **Dispatch1** – Platform for managing clients, vendors, technicians, tickets, delivery, and contracts.  
+2. **Client Portal** – Web app for client access, reporting, ticket management, and data management.
+
+---
+
+## ⚙️ Framework Architecture
+
+- **Page Object Model (POM):** Centralized locators in `Elements/` for easy updates.  
+- **Modular & Reusable Scripts:** Helper functions in `support/` are imported by `e2e/` master scripts.  
+- **UI Regression:** Ensures **critical workflows are always functional** after each release.  
+- **Reports & Debugging:** Mochawesome reports, screenshots, and videos captured on test failures.
+
+---
+
+## 🛠️ Quick Setup & Commands
+
+```bash
+npm install                    # Install dependencies
+npx cypress open                # Launch Cypress Test Runner (interactive)
+npx cypress run                 # Run all tests (headless)
+npx cypress run --spec "cypress/e2e/ClientPortal/Login/CP_LoginLogout.cy.js"  # Run specific test
+
+Reports: Saved in cypress/reports/mochawesome-report/index.html
+
+Screenshots & Videos: Automatically captured on failure for easier debugging.
+
+✅ Benefits
+
+Easy Maintenance via POM
+
+Reusable & Modular Code
+
+Scalable: Add new tests without breaking existing ones
+
+Reliable Regression Testing across both Dispatch1 and Client Portal
+
+📂 References
+
+Cypress Official Docs
+
+Mochawesome Reporter
