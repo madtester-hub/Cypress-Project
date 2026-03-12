@@ -66,5 +66,4 @@ Reliable Regression Testing across both Dispatch1 and Client Portal
 📂 References
 
 Cypress Official Docs
-
 Mochawesome Reporter
